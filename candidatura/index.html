@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AUN — Candidature</title>
+<meta name="description" content="AUN è una tribe gaming e creativa a numero chiuso. Candidati.">
+<meta name="theme-color" content="#0B0A0E">
+<meta property="og:title" content="AUN — Candidature aperte">
+<meta property="og:description" content="Gaming, creatività, tribe. Ogni candidatura viene letta dallo staff.">
+<meta property="og:image" content="../assets/hero.jpg">
+<link rel="icon" href="../assets/icon192.png">
+<link rel="apple-touch-icon" href="../assets/icon180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0A0E;--fg:#EDEAF3;--mut:#8A8597;--dim:#57525F;--rule:rgba(237,234,243,.1);--rule2:rgba(237,234,243,.18);--vio:#8B3DFF;--lil:#C9A8FF;--red:#FF4D6A;--pad:clamp(20px,5.5vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100svh;color:var(--fg);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.hidden{display:none!important}
+.shell{display:grid;min-height:100svh}
+.art{position:relative;overflow:hidden;background:#000}
+.art img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 20%;transform:scale(1.05);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,10,14,.2) 0%,rgba(11,10,14,0) 30%,rgba(11,10,14,.82) 80%,var(--bg) 100%)}
+.art .mark{position:absolute;z-index:2;left:var(--pad);top:calc(env(safe-area-inset-top) + 18px);display:flex;align-items:center;gap:12px}
+.art .mark img{width:36px;height:36px;object-fit:contain}
+.art .mark span{font-size:12px;font-weight:600;letter-spacing:.32em}
+.art .cap{display:none}
+.col{position:relative;display:flex;flex-direction:column;min-height:100svh;min-width:0}
+@media (max-width:899px){
+  .art{display:none}
+  .shell.intro .art{display:block;position:absolute;inset:0 0 auto 0;height:64svh}
+  .shell.intro main{padding-top:38svh}
+}
+@media (min-width:900px){
+  .shell{grid-template-columns:minmax(0,1.1fr) minmax(500px,.9fr)}
+  .art{position:sticky;top:0;height:100svh}
+  .art:after{background:linear-gradient(90deg,rgba(11,10,14,0) 60%,var(--bg) 100%),linear-gradient(180deg,rgba(11,10,14,0) 60%,rgba(11,10,14,.7))}
+  .art .cap{display:block;position:absolute;z-index:2;left:var(--pad);bottom:40px;font-size:11px;letter-spacing:.3em;color:rgba(237,234,243,.55)}
+  .head .wm{visibility:hidden}
+}
+.head{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;height:calc(env(safe-area-inset-top) + 60px);padding:env(safe-area-inset-top) var(--pad) 0;background:var(--bg)}
+.head .wm{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.32em}
+.head .wm img{width:26px;height:26px;object-fit:contain}
+.head .cnt{font-size:12px;font-weight:500;color:var(--mut);letter-spacing:.06em}
+.head .cnt b{color:var(--fg);font-weight:600}
+.shell.intro .head{position:absolute;left:0;right:0;background:none}
+.shell.intro .head .wm{visibility:hidden}
+.prog{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:var(--rule)}
+.prog i{position:absolute;left:0;top:0;height:1px;background:var(--fg);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.shell.intro .prog,.shell.end .prog{opacity:0}
+main{position:relative;z-index:1;flex:1;padding:30px var(--pad) 130px;max-width:640px;width:100%}
+.shell.end main{padding-bottom:40px}
+.intro-h .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#3EE08F;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(62,224,143,.55)}70%,100%{box-shadow:0 0 0 8px rgba(62,224,143,0)}}
+.intro-h h1{font-size:clamp(64px,19vw,124px)}
+.intro-h h1 span{display:block;color:transparent;-webkit-text-stroke:1.2px var(--fg)}
+.intro-h p{max-width:430px;margin:22px 0 30px;font-size:16px;color:#BDB7C9}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule)}
+.meta div{padding:14px 0 15px}
+.meta div+div{padding-left:16px;border-left:1px solid var(--rule)}
+.meta b{display:block;font-weight:600;font-size:14px;margin-top:5px}
+.sec{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.sec-h{margin:6px 0 34px}
+.sec-h .lbl{display:block;margin-bottom:14px}
+.sec-h h2{font-size:clamp(50px,13vw,78px)}
+.sec-h p{margin-top:14px;color:var(--mut);max-width:440px}
+.fld{position:relative;margin-bottom:32px}
+.fld>.lbl{display:flex;justify-content:space-between;margin-bottom:4px}
+.fld .lbl em{font-style:normal;color:var(--dim);letter-spacing:.04em;text-transform:none;font-weight:500}
+.q{display:flex;justify-content:space-between;margin-bottom:12px}
+.inp{position:relative}
+.inp:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--vio);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.inp:focus-within:after{width:100%}
+input[type=text],input[type=email],textarea{display:block;width:100%;padding:12px 0 13px;background:none;border:0;border-bottom:1px solid var(--rule2);border-radius:0;color:var(--fg);font:500 21px/1.3 Inter,sans-serif;outline:none;-webkit-appearance:none}
+textarea{min-height:150px;resize:none;font-size:18px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#3F3B47}
+.hint{display:block;margin-top:9px;font-size:12.5px;color:var(--dim)}
+.msg{display:none;margin-top:9px;font-size:12.5px;color:var(--red)}
+.fld.err .msg{display:block}
+.fld.err .hint{display:none}
+.fld.err input,.fld.err textarea{border-bottom-color:var(--red)}
+.fld.err .opts{border-top-color:var(--red)}
+.opts{border-top:1px solid var(--rule2)}
+.opt{position:relative;display:flex;align-items:center;gap:16px;min-height:58px;padding:0 4px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background .2s,padding .25s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .n{width:20px;font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em}
+.opt .t{flex:1;font-size:17px;font-weight:500;color:#C9C4D3;transition:color .2s}
+.opt .k{flex:none;width:18px;height:18px;border:1px solid var(--rule2);display:grid;place-items:center;transition:all .2s}
+.opt input[type=radio]~.k{border-radius:50%}
+.opt input:checked~.t{color:#fff}
+.opt input:checked~.n{color:var(--lil)}
+.opt input:checked~.k{border-color:var(--vio);background:var(--vio)}
+.opt input[type=radio]:checked~.k:after{content:"";width:6px;height:6px;background:#fff;border-radius:50%}
+.opt input[type=checkbox]:checked~.k:after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+.opt:before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:2px;background:var(--vio);transform:scaleY(0);transition:transform .25s}
+.opt:has(input:checked){background:linear-gradient(90deg,rgba(139,61,255,.1),transparent 75%);padding-left:14px}
+.opt:has(input:checked):before{transform:none}
+.opts.row{display:grid;grid-template-columns:1fr 1fr}
+.opts.row .opt:nth-child(odd){border-right:1px solid var(--rule);padding-right:16px}
+.opts.row .opt:nth-child(even){padding-left:18px}
+.opts.row .opt:nth-child(even):has(input:checked){padding-left:24px}
+.sub-blk{padding-left:16px;border-left:1px solid var(--vio)}
+.sub-blk .tag{display:block;color:var(--lil);margin-bottom:22px}
+.sacra{padding:4px 0 6px 18px;border-left:2px solid var(--red)}
+.sacra .lbl{color:var(--red)}
+.sacra h3{font-size:32px;margin:10px 0 12px}
+.sacra p{color:#BDB7C9;font-size:14.5px}
+.rl{list-style:none;border-top:1px solid var(--rule2);margin:30px 0 26px}
+.rl li{display:grid;grid-template-columns:38px 1fr;padding:15px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--mut)}
+.rl li span{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;padding-top:3px}
+.rl li b{display:block;color:var(--fg);font-weight:600;margin-bottom:2px}
+.agree .opts{border-top:0}
+.agree .opt{min-height:auto;padding:18px 4px;align-items:flex-start;border:1px solid var(--rule2)}
+.agree .opt:has(input:checked){padding-left:18px}
+.agree .opt .t{font-size:15px;line-height:1.5}
+.agree .opt .k{margin-top:2px;border-radius:0!important}
+.fld.err.agree .opt{border-color:var(--red)}
+.err-box{display:none;margin-top:4px;padding:12px 0 12px 16px;border-left:2px solid var(--red);font-size:14px;color:#ffb8c4}
+.err-box.on{display:block}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:16px var(--pad) calc(env(safe-area-inset-bottom) + 16px);display:flex;align-items:center;gap:14px;background:linear-gradient(rgba(11,10,14,0),var(--bg) 30%)}
+form{flex:1;display:flex;flex-direction:column}
+@media (min-width:900px){.nav{position:sticky;max-width:640px;padding-top:24px;padding-bottom:32px}main{flex:none;padding-bottom:10px}.foot{padding-bottom:28px}}
+.back{height:56px;padding:0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--mut);display:flex;align-items:center;gap:8px;transition:color .2s}
+.back:hover{color:var(--fg)}
+.back svg,.go svg{width:18px;height:18px;flex:none}
+.go{white-space:nowrap;margin-left:auto;height:56px;padding:0 20px 0 22px;display:inline-flex;align-items:center;gap:16px;background:var(--fg);color:#0B0A0E;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);transition:background .25s,color .25s}
+.go:hover{background:var(--vio);color:#fff}
+.go:active{transform:translateY(1px)}
+.go.full{width:100%;justify-content:space-between}
+.go[disabled]{opacity:.6;pointer-events:none}
+.ld{display:inline-block;width:18px;height:18px;border:2px solid rgba(11,10,14,.25);border-top-color:#0B0A0E;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.end-h .ref{display:inline-flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--rule2);font-size:11px;font-weight:600;letter-spacing:.14em;margin-bottom:28px}
+.end-h .ref i{width:6px;height:6px;background:#3EE08F;border-radius:50%}
+.end-h h2{font-size:clamp(64px,18vw,108px)}
+.end-h>p{margin:18px 0 34px;color:#BDB7C9;max-width:440px;font-size:16px}
+.tl{list-style:none;border-top:1px solid var(--rule2)}
+.tl li{display:grid;grid-template-columns:38px 1fr;padding:18px 0;border-bottom:1px solid var(--rule)}
+.tl li>span{font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.08em;padding-top:3px}
+.tl li.now>span{color:#3EE08F}
+.tl li b{display:block;font-weight:600;margin-bottom:3px}
+.tl li p{color:var(--mut);font-size:14px}
+.tl li p strong{color:var(--fg);font-weight:600}
+.foot{padding:0 var(--pad) calc(env(safe-area-inset-bottom) + 100px);display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;color:var(--dim)}
+.shell.end .foot{padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+</style>
+</head>
+<body>
+<div class="shell intro" id="shell">
+  <aside class="art">
+    <img class="ph" src="../assets/hero.jpg" alt="">
+    <div class="mark"><img src="../assets/logo.png" alt="AUN"><span>AUN</span></div>
+    <div class="cap">A — LA VOCE &nbsp;·&nbsp; UN — IL SILENZIO</div>
+  </aside>
+  <div class="col">
+    <header class="head">
+      <div class="wm"><img src="../assets/logo.png" alt="">AUN</div>
+      <div class="cnt" id="cnt"></div>
+      <div class="prog"><i id="prog" style="width:0"></i></div>
+    </header>
+    <form id="form" novalidate autocomplete="on">
+      <input class="hp" type="text" name="sito" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <main>
+        <section class="sec intro-h" data-step="0">
+          <div class="eyebrow"><span class="dot"></span><span class="lbl" style="color:var(--fg)">Candidature aperte</span></div>
+          <h1 class="d">Entra<span>nella tribe</span></h1>
+          <p>AUN è una tribe gaming e creativa a numero chiuso. Non si entra con un link: ci si candida, e ogni candidatura viene letta dallo staff.</p>
+          <div class="meta">
+            <div><span class="lbl">Durata</span><b>2 minuti</b></div>
+            <div><span class="lbl">Età minima</span><b>16 anni</b></div>
+            <div><span class="lbl">Risposta</span><b>Via email</b></div>
+          </div>
+        </section>
+
+        <section class="sec hidden" data-step="1">
+          <div class="sec-h"><span class="lbl">01 — Profilo</span><h2 class="d">Chi sei</h2><p>I dati che ci servono per riconoscerti e risponderti.</p></div>
+          <div class="fld"><label class="lbl" for="email">Email</label><div class="inp"><input id="email" type="email" name="Indirizzo email" inputmode="email" autocomplete="email" placeholder="nome@email.com"></div><span class="hint">La risposta arriva a questo indirizzo.</span><span class="msg">Inserisci un'email valida.</span></div>
+          <div class="fld"><label class="lbl" for="nick">Nome o nickname</label><div class="inp"><input id="nick" type="text" name="Come ti chiamano?" maxlength="40" placeholder="Come ti chiamano"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><label class="lbl" for="dc">Username Discord</label><div class="inp"><input id="dc" type="text" name="Il tuo nome su Discord" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="username"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><label class="lbl" for="ig">Instagram</label><div class="inp"><input id="ig" type="text" name="Il tuo nome su Instagram" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="@profilo"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><div class="q lbl">Hai almeno 16 anni?</div>
+            <div class="opts row">
+              <label class="opt"><input type="radio" name="Hai almeno 16 anni?" value="Sì"><span class="t">Sì</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Hai almeno 16 anni?" value="No"><span class="t">No</span><span class="k"></span></label>
+            </div><span class="msg" id="age-msg">Seleziona una risposta.</span></div>
+        </section>
+
+        <section class="sec hidden" data-step="2">
+          <div class="sec-h"><span class="lbl">02 — Gioco</span><h2 class="d">Come giochi</h2><p>Che ruolo hai e su quali piattaforme ti troviamo.</p></div>
+          <div class="fld"><div class="q lbl">Ruolo</div>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="Chi sei?" value="Player"><span class="n">01</span><span class="t">Player</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Chi sei?" value="Creator"><span class="n">02</span><span class="t">Creator</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Chi sei?" value="Streamer"><span class="n">03</span><span class="t">Streamer</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Chi sei?" value="Un po' di tutto"><span class="n">04</span><span class="t">Un po' di tutto</span><span class="k"></span></label>
+            </div><span class="msg">Seleziona il tuo ruolo.</span></div>
+          <div class="fld"><div class="q lbl">Piattaforme <em>anche più di una</em></div>
+            <div class="opts row">
+              <label class="opt"><input type="checkbox" name="Su cosa giochi?" value="PC"><span class="t">PC</span><span class="k"></span></label>
+              <label class="opt"><input type="checkbox" name="Su cosa giochi?" value="PlayStation"><span class="t">PlayStation</span><span class="k"></span></label>
+              <label class="opt"><input type="checkbox" name="Su cosa giochi?" value="Xbox"><span class="t">Xbox</span><span class="k"></span></label>
+              <label class="opt"><input type="checkbox" name="Su cosa giochi?" value="Mobile"><span class="t">Mobile</span><span class="k"></span></label>
+            </div><span class="msg">Seleziona almeno una piattaforma.</span></div>
+          <div id="streamer" class="sub-blk hidden">
+            <span class="lbl tag">Solo per streamer</span>
+            <div class="fld"><label class="lbl" for="tw">Canale Twitch</label><div class="inp"><input id="tw" type="text" name="Come ti chiami su Twitch?" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="nome canale"></div><span class="msg">Campo obbligatorio.</span></div>
+            <div class="fld"><div class="q lbl">Frequenza delle live</div>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="Quanto spesso vai in live?" value="1-2 volte a settimana"><span class="t">1–2 volte a settimana</span><span class="k"></span></label>
+                <label class="opt"><input type="radio" name="Quanto spesso vai in live?" value="3-4 volte a settimana"><span class="t">3–4 volte a settimana</span><span class="k"></span></label>
+                <label class="opt"><input type="radio" name="Quanto spesso vai in live?" value="Quasi tutti i giorni"><span class="t">Quasi tutti i giorni</span><span class="k"></span></label>
+              </div><span class="msg">Seleziona una risposta.</span></div>
+          </div>
+        </section>
+
+        <section class="sec hidden" data-step="3">
+          <div class="sec-h"><span class="lbl">03 — Presentazione</span><h2 class="d">Raccontati</h2><p>Scrivi come parleresti in vocale. Ci interessa chi sei, non un curriculum.</p></div>
+          <div class="fld"><label class="lbl" for="bio">Chi sei, in poche righe <em id="bioc">0 / 600</em></label><div class="inp"><textarea id="bio" name="Raccontaci chi sei in poche righe" maxlength="600" placeholder="Cosa ti piace, a cosa giochi, cosa porteresti nella tribe."></textarea></div><span class="msg">Scrivi qualcosa su di te.</span></div>
+          <div class="fld"><div class="q lbl">Come ci hai conosciuto</div>
+            <div class="opts row">
+              <label class="opt"><input type="radio" name="Come ci hai conosciuto?" value="Instagram"><span class="t">Instagram</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Come ci hai conosciuto?" value="TikTok"><span class="t">TikTok</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Come ci hai conosciuto?" value="In live"><span class="t">In live</span><span class="k"></span></label>
+              <label class="opt"><input type="radio" name="Come ci hai conosciuto?" value="Da un amico"><span class="t">Da un amico</span><span class="k"></span></label>
+            </div><span class="msg">Seleziona una risposta.</span></div>
+        </section>
+
+        <section class="sec hidden" data-step="4">
+          <div class="sec-h"><span class="lbl">04 — Regolamento</span><h2 class="d">Le regole</h2><p>Valgono per tutti, staff compreso. Leggile prima di inviare.</p></div>
+          <div class="sacra"><span class="lbl">Regola sacra</span><h3 class="d">AUN non è Tinder</h3><p>Si entra per giocare e creare, non per provarci. Alla prima avance o battuta fuori luogo si viene allontanati, senza avvisi. Vale per tutti, anche per gli amici dello staff.</p></div>
+          <ol class="rl">
+            <li><span>01</span><div><b>Rispetto, sempre</b>Niente insulti, discriminazioni o drama.</div></li>
+            <li><span>02</span><div><b>Quello che succede in AUN resta in AUN</b>Niente screenshot, clip o vocali condivisi fuori senza permesso.</div></li>
+            <li><span>03</span><div><b>L'invito è personale</b>Vale una sola volta e solo per te.</div></li>
+            <li><span>04</span><div><b>Niente spam né pubblicità</b>Niente link, altri server o autopromozione senza permesso.</div></li>
+            <li><span>05</span><div><b>Ogni cosa al suo posto</b>Si scrive in Generale, gli altri canali sono da leggere.</div></li>
+            <li><span>06</span><div><b>Vocali puliti</b>Niente rumori forti, musica o soundboard a raffica.</div></li>
+            <li><span>07</span><div><b>Gioco leale</b>Niente cheat, glitch o comportamenti scorretti.</div></li>
+            <li><span>08</span><div><b>Contenuti adatti a tutti</b>Niente contenuti espliciti, violenti o illegali.</div></li>
+            <li><span>09</span><div><b>Lo staff decide</b>Le decisioni di Founder, Admin e Mod sono definitive.</div></li>
+          </ol>
+          <div class="fld agree"><div class="opts">
+            <label class="opt"><input type="checkbox" name="✅ Accetto la REGOLA SACRA e tutto il regolamento" value="Accetto"><span class="t">Ho letto e accetto la regola sacra e tutto il regolamento.</span><span class="k"></span></label>
+          </div><span class="msg">Per inviare devi accettare il regolamento.</span></div>
+          <div class="err-box" id="err"></div>
+        </section>
+
+        <section class="sec end-h hidden" data-step="5">
+          <div class="ref"><i></i>RICEVUTA · <span id="refn"></span></div>
+          <h2 class="d">Ricevuta.</h2>
+          <p id="endp">La tua candidatura è arrivata allo staff. Ecco cosa succede adesso.</p>
+          <ol class="tl">
+            <li class="now"><span>01</span><div><b>Conferma via email</b><p>Ti abbiamo scritto da <strong>aun.tribee@gmail.com</strong>. Se non la trovi, controlla Spam o Promozioni e segnala come "Non spam".</p></div></li>
+            <li><span>02</span><div><b>Valutazione</b><p>Lo staff legge la tua candidatura. Non c'è nessun sistema automatico.</p></div></li>
+            <li><span>03</span><div><b>Risposta</b><p>Se vieni approvato ricevi un invito personale al Discord, valido 7 giorni.</p></div></li>
+          </ol>
+        </section>
+      </main>
+      <div class="nav" id="nav">
+        <button type="button" class="back hidden" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Indietro</button>
+        <button type="button" class="go" id="go"><span id="go-t">Inizia la candidatura</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+    </form>
+    <footer class="foot"><span>© AUN TRIBE</span><span>GAMING · CREATIVITY</span></footer>
+  </div>
+</div>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbyyez0eCxmULaXQZLBeKNred4rqNOjVCdO2UgeufV1OEioV5kXVNjT-zWaljCEAi4NohQ/exec';
+const $ = (id) => document.getElementById(id);
+const form = $('form'), steps = [...form.querySelectorAll('[data-step]')], t0 = Date.now();
+const LABELS = { 0: 'Inizia la candidatura', 1: 'Continua', 2: 'Continua', 3: 'Continua', 4: 'Invia candidatura' };
+let cur = 0;
+function show(n) {
+  steps.forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
+  const s = steps[n]; s.classList.remove('sec'); void s.offsetWidth; s.classList.add('sec');
+  $('shell').classList.toggle('intro', n === 0); $('shell').classList.toggle('end', n === 5);
+  $('cnt').innerHTML = n >= 1 && n <= 4 ? `<b>0${n}</b> / 04` : '';
+  $('prog').style.width = (n >= 1 && n <= 4 ? n * 25 : 0) + '%';
+  $('back').classList.toggle('hidden', n === 0 || n === 5);
+  $('nav').classList.toggle('hidden', n === 5);
+  $('go').classList.toggle('full', n === 0);
+  $('go-t').textContent = LABELS[n] || '';
+  cur = n; window.scrollTo({ top: 0, behavior: 'auto' });
+}
+const val = (name) => { const el = form.elements[name]; if (!el) return ''; if (el instanceof RadioNodeList) { const c = [...el].filter(e => e.checked).map(e => e.value); return el[0].type === 'checkbox' ? c.join(', ') : (c[0] || ''); } return el.type === 'checkbox' ? (el.checked ? el.value : '') : el.value.trim(); };
+const isStreamer = () => val('Chi sei?') === 'Streamer';
+const NEED = { 1: ['Indirizzo email', 'Come ti chiamano?', 'Il tuo nome su Discord', 'Il tuo nome su Instagram', 'Hai almeno 16 anni?'], 2: ['Chi sei?', 'Su cosa giochi?'], 3: ['Raccontaci chi sei in poche righe', 'Come ci hai conosciuto?'], 4: ['✅ Accetto la REGOLA SACRA e tutto il regolamento'] };
+function check(n) {
+  const sec = steps[n]; let first = null;
+  sec.querySelectorAll('.fld').forEach(f => f.classList.remove('err'));
+  const need = [...(NEED[n] || [])]; if (n === 2 && isStreamer()) need.push('Come ti chiami su Twitch?', 'Quanto spesso vai in live?');
+  need.forEach(name => {
+    let v = val(name);
+    if (name === 'Indirizzo email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) v = '';
+    if (!v) { const f = sec.querySelector(`[name="${CSS.escape(name)}"]`).closest('.fld'); f.classList.add('err'); first = first || f; }
+  });
+  if (n === 1 && val('Hai almeno 16 anni?') === 'No') { const f = $('age-msg').closest('.fld'); $('age-msg').textContent = 'Per entrare in AUN servono almeno 16 anni.'; f.classList.add('err'); first = first || f; }
+  if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return !first;
+}
+$('go').onclick = () => { if (cur === 4) return invia(); if (cur === 0 || check(cur)) show(cur + 1); };
+$('back').onclick = () => show(cur - 1);
+form.addEventListener('submit', e => e.preventDefault());
+form.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('err'));
+form.addEventListener('change', e => {
+  e.target.closest('.fld')?.classList.remove('err');
+  if (e.target.name === 'Chi sei?') $('streamer').classList.toggle('hidden', !isStreamer());
+  if (e.target.name === 'Hai almeno 16 anni?') $('age-msg').textContent = 'Seleziona una risposta.';
+});
+$('bio').addEventListener('input', () => $('bioc').textContent = $('bio').value.length + ' / 600');
+async function invia() {
+  if (!check(4)) return;
+  const go = $('go'), err = $('err');
+  err.classList.remove('on'); go.disabled = true; $('go-t').innerHTML = '<span class="ld"></span>';
+  const names = ['Indirizzo email', 'Come ti chiamano?', 'Il tuo nome su Discord', 'Il tuo nome su Instagram', 'Hai almeno 16 anni?', 'Chi sei?', 'Su cosa giochi?',
+    ...(isStreamer() ? ['Come ti chiami su Twitch?', 'Quanto spesso vai in live?'] : []), 'Raccontaci chi sei in poche righe', 'Come ci hai conosciuto?', '✅ Accetto la REGOLA SACRA e tutto il regolamento'];
+  const data = {}; names.forEach(n => data[n] = val(n));
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', data, hp: form.elements.sito.value, t: Date.now() - t0 }) });
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Invio non riuscito.');
+    const nk = data['Come ti chiamano?'];
+    $('refn').textContent = 'AUN-' + Date.now().toString(36).slice(-5).toUpperCase();
+    if (nk) $('endp').textContent = `Grazie ${nk}, la tua candidatura è arrivata allo staff. Ecco cosa succede adesso.`;
+    show(5);
+  } catch (x) {
+    err.textContent = (x.message && x.message !== 'Failed to fetch' ? x.message : 'Connessione non riuscita.') + ' Riprova tra qualche secondo.';
+    err.classList.add('on'); go.disabled = false; $('go-t').textContent = LABELS[4];
+  }
+}
+show(0);
+</script>
+</body>
+</html>
