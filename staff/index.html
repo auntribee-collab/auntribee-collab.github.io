@@ -262,7 +262,7 @@ function apri(row, push = true) {
   const bio = campi.find(c => c[0] === 'Raccontaci chi sei in poche righe');
   if (bio) h += `<div class="qa big"><span class="lbl">${NOMI[bio[0]]}</span><div class="v">${esc(bio[1])}</div></div>`;
   campi.filter(c => c !== bio).forEach(([k, v]) => {
-    const val = k === 'Su cosa giochi?' ? `<div class="tags">${String(v).split(', ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : esc(v);
+    const val = (k === 'Su cosa giochi?' || k === 'Chi sei?') ? `<div class="tags">${String(v).split(', ').map(x => `<span>${esc(x)}</span>`).join('')}</div>` : esc(v);
     h += `<div class="qa"><span class="lbl">${esc(NOMI[k] || k)}</span><div class="v">${val}</div></div>`;
   });
   if (o.stato === 'Approvato') h += `<div class="res" style="--c:var(--ok)"><b>Approvato</b><p>${o.gestito ? 'Il ' + new Date(o.gestito).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }) + '. ' : ''}La mail con l'invito personale è stata inviata.</p>${o.invito ? `<div class="lk"><code>${esc(o.invito)}</code><button data-copy="${esc(o.invito)}">Copia</button></div>` : ''}</div>`;
