@@ -57,6 +57,11 @@ a{color:inherit;text-decoration:none}
 .ib{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule2);transition:border-color .2s}
 .ib:active{border-color:var(--fg)}
 .ib svg{width:18px;height:18px}
+.ib.on{border-color:var(--vio);color:var(--lil)}
+.notif{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:14px 16px;margin-bottom:18px;border:1px solid var(--vio);background:linear-gradient(90deg,rgba(139,61,255,.14),transparent);text-align:left}
+.notif b{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+.notif span{font-size:13px;color:var(--mut)}
+.notif svg{width:18px;height:18px;flex:none;color:var(--lil)}
 .ib.spin svg{animation:sp .9s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* contatori */
@@ -164,8 +169,10 @@ a{color:inherit;text-decoration:none}
 <div class="wrap hidden" id="main">
   <header class="hd">
     <div class="l"><div class="brand"><img src="../assets/logo.png" alt="">AUN · STAFF</div><h1 class="d">Candidature</h1></div>
-    <button class="ib" id="ref" aria-label="Aggiorna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button>
+    <div style="display:flex;gap:8px"><button class="ib" id="bell" aria-label="Notifiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <button class="ib" id="ref" aria-label="Aggiorna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></button></div>
   </header>
+  <button class="notif hidden" id="nbar"><span><b>Attiva le notifiche</b>Ti avvisiamo appena arriva una candidatura.</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <nav class="tabs">
     <button class="tab on" data-f="In attesa" style="--c:var(--wait)"><b id="n-w">0</b><span class="lbl"><i></i>Da valutare</span></button>
     <button class="tab" data-f="Approvato" style="--c:var(--ok)"><b id="n-o">0</b><span class="lbl"><i></i>Approvati</span></button>
@@ -336,7 +343,29 @@ function rinvia() {
     } catch (x) { chiudiSheet(); toast(x.message || 'Errore, riprova'); }
   };
 }
-function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); carica(); }
+/* notifiche push */
+const b64 = (s) => { const p = '='.repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+const pushOk = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+async function statoNotifiche() {
+  if (!pushOk()) { $('bell').classList.add('hidden'); return; }
+  const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription();
+  const on = !!sub && Notification.permission === 'granted';
+  $('bell').classList.toggle('on', on); $('nbar').classList.toggle('hidden', on || Notification.permission === 'denied');
+}
+async function attivaNotifiche() {
+  if (!pushOk()) return toast(navigator.standalone === false || !matchMedia('(display-mode: standalone)').matches ? 'Prima aggiungi l\'app alla schermata Home' : 'Notifiche non supportate');
+  if (!(navigator.standalone || matchMedia('(display-mode: standalone)').matches) && /iPhone|iPad/.test(navigator.userAgent)) return toast('Apri l\'app dalla schermata Home');
+  const perm = await Notification.requestPermission(); if (perm !== 'granted') return toast('Notifiche non consentite');
+  try {
+    const k = await api({ action: 'pushkey' }); if (!k.ok) throw new Error(k.error);
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(k.key) });
+    const j = await api({ action: 'subscribe', sub: sub.toJSON() }); if (!j.ok) throw new Error(j.error);
+    toast('Notifiche attive su questo dispositivo'); statoNotifiche();
+  } catch (x) { toast(x.message || 'Errore, riprova'); }
+}
+$('bell').onclick = attivaNotifiche; $('nbar').onclick = attivaNotifiche;
+function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); carica().then(() => { const r = +new URLSearchParams(location.search).get('r'); if (r) { history.replaceState(null, '', './'); apri(r); } }); statoNotifiche().catch(() => {}); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && PIN) carica(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 PIN ? avvia() : esci();
