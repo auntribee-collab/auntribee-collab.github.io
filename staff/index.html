@@ -236,7 +236,7 @@ async function carica(silenzioso) {
   $('ref').classList.add('spin');
   let j = null, err = null;
   for (let t = 0; t < 2 && !j; t++) { try { j = await api({ action: 'list' }); } catch (e) { err = e; if (PIN && t === 0) await new Promise(r => setTimeout(r, 1200)); } }
-  if (j && j.ok) { items = j.items; try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} try { disegna(); if (aperto && $('page').classList.contains('open') && !inCorso) apri(aperto.row, false); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
+  if (j && j.ok) { const loc = new Map(items.filter(x => x.stato !== 'In attesa').map(x => [x.row, x])); items = j.items.map(x => (x.stato === 'In attesa' && loc.has(x.row) && Date.now() - (loc.get(x.row).gestito || 0) < 60000) ? loc.get(x.row) : x); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} try { disegna(); if (aperto && $('page').classList.contains('open') && !inCorso) apri(aperto.row, false); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
   else if (j && !j.ok) toast('Errore: ' + (j.error || 'sconosciuto'));
   else if (PIN) toast('Connessione non riuscita (' + ((err && err.message) || '?').slice(0, 60) + ')');
   $('ref').classList.remove('spin');
@@ -323,7 +323,14 @@ $('pact').onclick = (e) => {
   $('cy').onclick = async () => {
     const o = aperto, stato = b.dataset.d; chiudiSheet(); inCorso = true;
     $('pact').innerHTML = `<button class="${ok ? 'b-ok' : 'b-no'} wait"><span class="ld"></span>${ok ? 'Approvo…' : 'Rifiuto…'}</button>`; $('pact').style.gridTemplateColumns = '1fr';
-    const fatto = (msg) => { o.stato = stato; o.gestito = o.gestito || Date.now(); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} if (navigator.vibrate) navigator.vibrate(25); inCorso = false; toast(msg); disegna(); if (aperto === o) apri(o.row, false); };
+    const fatto = (msg) => {
+      // aggiorna la candidatura nella lista attuale (la lista può essere stata ricaricata nel frattempo)
+      [o, items.find(x => x.row === o.row)].forEach(x => { if (x) { x.stato = stato; x.gestito = x.gestito || Date.now(); } });
+      try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {}
+      if (navigator.vibrate) navigator.vibrate(25); inCorso = false; toast(msg); disegna();
+      if ($('page').classList.contains('open') && aperto && aperto.row === o.row) apri(o.row, false);
+      setTimeout(() => carica(true), 2500);
+    };
     try {
       const j = await api({ action: 'decide', row: o.row, stato });
       if (j.invito) o.invito = j.invito;
@@ -333,7 +340,7 @@ $('pact').onclick = (e) => {
       // la richiesta può essere andata a buon fine anche se la risposta non è arrivata: controllo sul foglio
       inCorso = false; await carica(true);
       const n = items.find(i => i.row === o.row);
-      if (n && n.stato !== 'In attesa') { toast(n.stato === 'Approvato' ? 'Approvato ✓' : 'Rifiutato ✓'); if (aperto) apri(n.row, false); }
+      if (n && n.stato !== 'In attesa') { toast(n.stato === 'Approvato' ? 'Approvato ✓' : 'Rifiutato ✓'); if ($('page').classList.contains('open')) apri(n.row, false); }
       else { toast((x.message || 'Errore') + ' — riprova'); if (aperto) apri(o.row, false); }
     }
   };
