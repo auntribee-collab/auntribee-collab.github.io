@@ -11,7 +11,7 @@
 <meta property="og:image" content="../assets/hero.jpg">
 <link rel="icon" href="../assets/icon192.png">
 <link rel="apple-touch-icon" href="../assets/icon180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../assets/hero.jpg"><link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0B0A0E;--fg:#EDEAF3;--mut:#8A8597;--dim:#57525F;--rule:rgba(237,234,243,.1);--rule2:rgba(237,234,243,.18);--vio:#8B3DFF;--lil:#C9A8FF;--red:#FF4D6A;--pad:clamp(20px,5.5vw,56px)}
@@ -66,8 +66,14 @@ main{position:relative;z-index:1;flex:1;padding:30px var(--pad) 130px;max-width:
 .meta div{padding:14px 0 15px}
 .meta div+div{padding-left:16px;border-left:1px solid var(--rule)}
 .meta b{display:block;font-weight:600;font-size:14px;margin-top:5px}
-.sec{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.sec{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
+.sec.bk{animation-name:riseb}
+@keyframes rise{from{opacity:0;transform:translateX(24px)}}
+@keyframes riseb{from{opacity:0;transform:translateX(-24px)}}
+button,.opt,label{touch-action:manipulation}
+button:active{transform:scale(.98)}
+.save{font-size:12px;color:var(--mut);letter-spacing:.04em;opacity:0;transition:opacity .3s}.save.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .sec-h{margin:6px 0 34px}
 .sec-h .lbl{display:block;margin-bottom:14px}
 .sec-h h2{font-size:clamp(50px,13vw,78px)}
@@ -183,10 +189,10 @@ form{flex:1;display:flex;flex-direction:column}
 
         <section class="sec hidden" data-step="1">
           <div class="sec-h"><span class="lbl">01 — Profilo</span><h2 class="d">Chi sei</h2><p>I dati che ci servono per riconoscerti e risponderti.</p></div>
-          <div class="fld"><label class="lbl" for="email">Email</label><div class="inp"><input id="email" type="email" name="Indirizzo email" inputmode="email" autocomplete="email" placeholder="nome@email.com"></div><span class="hint">La risposta arriva a questo indirizzo.</span><span class="msg">Inserisci un'email valida.</span></div>
-          <div class="fld"><label class="lbl" for="nick">Nome o nickname</label><div class="inp"><input id="nick" type="text" name="Come ti chiamano?" maxlength="40" placeholder="Come ti chiamano"></div><span class="msg">Campo obbligatorio.</span></div>
-          <div class="fld"><label class="lbl" for="dc">Username Discord</label><div class="inp"><input id="dc" type="text" name="Il tuo nome su Discord" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="username"></div><span class="msg">Campo obbligatorio.</span></div>
-          <div class="fld"><label class="lbl" for="ig">Instagram</label><div class="inp"><input id="ig" type="text" name="Il tuo nome su Instagram" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="@profilo"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><label class="lbl" for="email">Email</label><div class="inp"><input id="email" type="email" name="Indirizzo email" inputmode="email" autocomplete="email" placeholder="nome@email.com" enterkeyhint="next" autocapitalize="off" spellcheck="false"></div><span class="hint">La risposta arriva a questo indirizzo.</span><span class="msg">Inserisci un'email valida.</span></div>
+          <div class="fld"><label class="lbl" for="nick">Nome o nickname</label><div class="inp"><input id="nick" type="text" name="Come ti chiamano?" maxlength="40" placeholder="Come ti chiamano" enterkeyhint="next"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><label class="lbl" for="dc">Username Discord</label><div class="inp"><input id="dc" type="text" name="Il tuo nome su Discord" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="username" enterkeyhint="next"></div><span class="msg">Campo obbligatorio.</span></div>
+          <div class="fld"><label class="lbl" for="ig">Instagram</label><div class="inp"><input id="ig" type="text" name="Il tuo nome su Instagram" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="@profilo" enterkeyhint="next"></div><span class="msg">Campo obbligatorio.</span></div>
           <div class="fld"><div class="q lbl">Hai almeno 16 anni?</div>
             <div class="opts row">
               <label class="opt"><input type="radio" name="Hai almeno 16 anni?" value="Sì"><span class="t">Sì</span><span class="k"></span></label>
@@ -211,7 +217,7 @@ form{flex:1;display:flex;flex-direction:column}
             </div><span class="msg">Seleziona almeno una piattaforma.</span></div>
           <div id="streamer" class="sub-blk hidden">
             <span class="lbl tag">Solo per streamer</span>
-            <div class="fld"><label class="lbl" for="tw">Canale Twitch</label><div class="inp"><input id="tw" type="text" name="Come ti chiami su Twitch?" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="nome canale"></div><span class="msg">Campo obbligatorio.</span></div>
+            <div class="fld"><label class="lbl" for="tw">Canale Twitch</label><div class="inp"><input id="tw" type="text" name="Come ti chiami su Twitch?" maxlength="40" autocapitalize="off" spellcheck="false" placeholder="nome canale" enterkeyhint="next"></div><span class="msg">Campo obbligatorio.</span></div>
             <div class="fld"><div class="q lbl">Frequenza delle live</div>
               <div class="opts">
                 <label class="opt"><input type="radio" name="Quanto spesso vai in live?" value="1-2 volte a settimana"><span class="t">1–2 volte a settimana</span><span class="k"></span></label>
@@ -278,9 +284,12 @@ const $ = (id) => document.getElementById(id);
 const form = $('form'), steps = [...form.querySelectorAll('[data-step]')], t0 = Date.now();
 const LABELS = { 0: 'Inizia la candidatura', 1: 'Continua', 2: 'Continua', 3: 'Continua', 4: 'Invia candidatura' };
 let cur = 0;
-function show(n) {
+function show(n, fromHist) {
+  const back = n < cur;
   steps.forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
-  const s = steps[n]; s.classList.remove('sec'); void s.offsetWidth; s.classList.add('sec');
+  const s = steps[n]; s.classList.remove('sec', 'bk'); void s.offsetWidth; s.classList.add('sec'); if (back) s.classList.add('bk');
+  if (!fromHist && n !== cur) { if (n > 0 && n < 5) history.pushState({ s: n }, ''); }
+  if (n === 5) history.replaceState({ s: 5 }, '');
   $('shell').classList.toggle('intro', n === 0); $('shell').classList.toggle('end', n === 5);
   $('cnt').innerHTML = n >= 1 && n <= 4 ? `<b>0${n}</b> / 04` : '';
   $('prog').style.width = (n >= 1 && n <= 4 ? n * 25 : 0) + '%';
@@ -288,8 +297,15 @@ function show(n) {
   $('nav').classList.toggle('hidden', n === 5);
   $('go').classList.toggle('full', n === 0);
   $('go-t').textContent = LABELS[n] || '';
-  cur = n; window.scrollTo({ top: 0, behavior: 'auto' });
+  cur = n; if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'auto' });
+  if (n >= 1 && n <= 4 && matchMedia('(hover:hover)').matches) { const f = s.querySelector('input[type=text],input[type=email],textarea'); if (f && !f.value) setTimeout(() => f.focus({ preventScroll: true }), 320); }
+  salva();
 }
+window.addEventListener('popstate', (e) => { const n = e.state && e.state.s ? e.state.s : 0; if (cur === 5) return; show(Math.min(n, 4), true); });
+// bozza: se chiudi la pagina ritrovi tutto
+const KEY = 'aun_cand_bozza';
+function salva() { if (cur === 5) return; try { const d = {}; [...form.elements].forEach(el => { if (!el.name || el.name === 'sito') return; if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) (d[el.name] = d[el.name] || []).push(el.value); } else if (el.value) d[el.name] = el.value; }); localStorage.setItem(KEY, JSON.stringify({ d, step: cur, t: Date.now() })); } catch {} }
+function ripristina() { try { const b = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!b || Date.now() - b.t > 7 * 864e5) return 0; [...form.elements].forEach(el => { const v = b.d[el.name]; if (v == null) return; if (el.type === 'checkbox' || el.type === 'radio') el.checked = [].concat(v).includes(el.value); else el.value = v; }); $('streamer').classList.toggle('hidden', !isStreamer()); $('bioc').textContent = $('bio').value.length + ' / 600'; return b.step || 0; } catch { return 0; } }
 const val = (name) => { const el = form.elements[name]; if (!el) return ''; if (el instanceof RadioNodeList) { const c = [...el].filter(e => e.checked).map(e => e.value); return el[0].type === 'checkbox' ? c.join(', ') : (c[0] || ''); } return el.type === 'checkbox' ? (el.checked ? el.value : '') : el.value.trim(); };
 const isStreamer = () => val('Chi sei?').split(', ').includes('Streamer');
 const NEED = { 1: ['Indirizzo email', 'Come ti chiamano?', 'Il tuo nome su Discord', 'Il tuo nome su Instagram', 'Hai almeno 16 anni?'], 2: ['Chi sei?', 'Su cosa giochi?'], 3: ['Raccontaci chi sei in poche righe', 'Come ci hai conosciuto?'], 4: ['✅ Accetto la REGOLA SACRA e tutto il regolamento'] };
@@ -311,9 +327,11 @@ function check(n) {
 $('go').onclick = () => { if (cur === 4) return invia(); if (cur === 0 || check(cur)) show(cur + 1); };
 $('back').onclick = () => show(cur - 1);
 form.addEventListener('submit', e => e.preventDefault());
-form.addEventListener('input', e => e.target.closest('.fld')?.classList.remove('err'));
+let st; form.addEventListener('input', e => { e.target.closest('.fld')?.classList.remove('err'); clearTimeout(st); st = setTimeout(salva, 400); });
+// Invio: passa al campo dopo, o allo step dopo
+form.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA') return; e.preventDefault(); const vis = [...steps[cur].querySelectorAll('input[type=text],input[type=email]')].filter(x => x.offsetParent); const i = vis.indexOf(e.target); if (i >= 0 && i < vis.length - 1) vis[i + 1].focus(); else { e.target.blur(); $('go').click(); } });
 form.addEventListener('change', e => {
-  e.target.closest('.fld')?.classList.remove('err');
+  e.target.closest('.fld')?.classList.remove('err'); salva();
   if (e.target.name === 'Chi sei?') $('streamer').classList.toggle('hidden', !isStreamer());
   if (e.target.name === 'Hai almeno 16 anni?') $('age-msg').textContent = 'Seleziona una risposta.';
 });
@@ -326,18 +344,20 @@ async function invia() {
     ...(isStreamer() ? ['Come ti chiami su Twitch?', 'Quanto spesso vai in live?'] : []), 'Raccontaci chi sei in poche righe', 'Come ci hai conosciuto?', '✅ Accetto la REGOLA SACRA e tutto il regolamento'];
   const data = {}; names.forEach(n => data[n] = val(n));
   try {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', data, hp: form.elements.sito.value, t: Date.now() - t0 }) });
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 30000);
+    const r = await fetch(API, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', data, hp: form.elements.sito.value, t: Date.now() - t0 }) }); clearTimeout(tm);
     const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Invio non riuscito.');
     const nk = data['Come ti chiamano?'];
     $('refn').textContent = 'AUN-' + Date.now().toString(36).slice(-5).toUpperCase();
     if (nk) $('endp').textContent = `Grazie ${nk}, la tua candidatura è arrivata allo staff. Ecco cosa succede adesso.`;
+    try { localStorage.removeItem(KEY); } catch {}
     show(5);
   } catch (x) {
-    err.textContent = (x.message && x.message !== 'Failed to fetch' ? x.message : 'Connessione non riuscita.') + ' Riprova tra qualche secondo.';
+    err.textContent = (x.name === 'AbortError' ? 'La connessione è lenta.' : x.message && x.message !== 'Failed to fetch' ? x.message : 'Connessione non riuscita.') + ' Riprova tra qualche secondo.';
     err.classList.add('on'); go.disabled = false; $('go-t').textContent = LABELS[4];
   }
 }
-show(0);
+{ const r = ripristina(); show(0, true); if (r > 0 && r < 5) { history.pushState({ s: r }, ''); show(r, true); } }
 </script>
 </body>
 </html>
