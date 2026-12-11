@@ -219,7 +219,7 @@ function quando(ts) {
 const data = (ts) => new Date(ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /* accesso */
-function esci() { PIN = ''; localStorage.removeItem('aun_pin'); localStorage.removeItem('aun_items'); items = []; $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
+function esci() { PIN = ''; try { caches.delete('aun-data'); } catch {} localStorage.removeItem('aun_pin'); localStorage.removeItem('aun_items'); items = []; $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
 $('enter').onclick = async () => {
   const v = $('pin').value.trim().toUpperCase(); if (!v) { $('lerr').textContent = 'Inserisci il codice staff.'; return; }
   $('enter-t').innerHTML = '<span class="ld"></span>'; $('lerr').textContent = ''; PIN = v;
@@ -236,7 +236,7 @@ async function carica(silenzioso) {
   $('ref').classList.add('spin');
   let j = null, err = null;
   for (let t = 0; t < 2 && !j; t++) { try { j = await api({ action: 'list' }); } catch (e) { err = e; if (PIN && t === 0) await new Promise(r => setTimeout(r, 1200)); } }
-  if (j && j.ok) { const loc = new Map(items.filter(x => x.stato !== 'In attesa').map(x => [x.row, x])); items = j.items.map(x => (x.stato === 'In attesa' && loc.has(x.row) && Date.now() - (loc.get(x.row).gestito || 0) < 60000) ? loc.get(x.row) : x); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} try { disegna(); if (aperto && $('page').classList.contains('open') && !inCorso) apri(aperto.row, false); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
+  if (j && j.ok) { localStorage.setItem('aun_items_t', Date.now()); const loc = new Map(items.filter(x => x.stato !== 'In attesa').map(x => [x.row, x])); items = j.items.map(x => (x.stato === 'In attesa' && loc.has(x.row) && Date.now() - (loc.get(x.row).gestito || 0) < 60000) ? loc.get(x.row) : x); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} try { disegna(); if (aperto && $('page').classList.contains('open') && !inCorso) apri(aperto.row, false); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
   else if (j && !j.ok) toast('Errore: ' + (j.error || 'sconosciuto'));
   else if (PIN) toast('Connessione non riuscita (' + ((err && err.message) || '?').slice(0, 60) + ')');
   $('ref').classList.remove('spin');
@@ -386,7 +386,21 @@ async function attivaNotifiche() {
   } catch (x) { toast(x.message || 'Errore, riprova'); }
 }
 $('bell').onclick = attivaNotifiche; $('nbar').onclick = attivaNotifiche;
-function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); if (items.length) disegna(); carica(items.length > 0).then(() => { const r = +new URLSearchParams(location.search).get('r'); if (r) { history.replaceState(null, '', './'); apri(r); } }); statoNotifiche().catch(() => {}); }
+async function daCache() { try { const c = await caches.open('aun-data'); const m = await c.match('list'); if (!m) return; const j = await m.json(); const t = +(localStorage.getItem('aun_items_t') || 0); if (j.t > t && j.items) { items = j.items; localStorage.setItem('aun_items_t', j.t); disegna(); } } catch {} }
+function salvaPin() { try { caches.open('aun-data').then(c => c.put('pin', new Response(PIN))); } catch {} }
+async function apriVeloce(r) {
+  if (!r) return;
+  await daCache();
+  if (items.find(x => x.row === r)) { apri(r); carica(true); return; }
+  // non ancora in lista: apro subito la scheda vuota e la riempio appena arrivano i dati
+  $('pbody').innerHTML = '<div class="in"><div class="sk" style="height:40px;width:60%"></div><div class="sk" style="height:90px;margin-top:20px"></div><div class="sk"></div><div class="sk"></div></div>'; $('pact').classList.add('hidden');
+  if (!$('page').classList.contains('open')) history.pushState({ p: 1 }, ''); $('page').classList.add('open');
+  await carica(true); if (items.find(x => x.row === r)) apri(r, false); else { chiudi(); toast('Candidatura non trovata'); }
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.open && PIN) apriVeloce(e.data.open); });
+function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); salvaPin(); if (items.length) disegna();
+  const r0 = +new URLSearchParams(location.search).get('r'); if (r0) history.replaceState(null, '', './');
+  if (r0) apriVeloce(r0); else daCache().then(() => carica(items.length > 0)); statoNotifiche().catch(() => {}); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && PIN) carica(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 PIN ? avvia() : esci();
