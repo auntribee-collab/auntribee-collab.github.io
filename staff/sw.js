@@ -1,4 +1,4 @@
-const C='aun-staff-v8', D='aun-data', F=['./','./index.html','./manifest.webmanifest','../assets/logo.png','../assets/hero.jpg','../assets/icon192.png'];
+const C='aun-staff-v9', D='aun-data', F=['./','./index.html','./manifest.webmanifest','../assets/logo.png','../assets/hero.jpg','../assets/icon192.png'];
 const API='https://script.google.com/macros/s/AKfycbyyez0eCxmULaXQZLBeKNred4rqNOjVCdO2UgeufV1OEioV5kXVNjT-zWaljCEAi4NohQ/exec';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==D).map(x=>caches.delete(x)))));self.clients.claim();});

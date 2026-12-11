@@ -330,27 +330,24 @@ $('pact').onclick = (e) => {
   $('scrim').classList.add('open'); $('sheet').classList.add('open');
   $('cx').onclick = chiudiSheet;
   $('cy').onclick = async () => {
-    const o = aperto, stato = b.dataset.d; chiudiSheet(); inCorso = true;
-    $('pact').innerHTML = `<button class="${ok ? 'b-ok' : 'b-no'} wait"><span class="ld"></span>${ok ? 'Approvo…' : 'Rifiuto…'}</button>`; $('pact').style.gridTemplateColumns = '1fr';
-    const fatto = (msg) => {
-      // aggiorna la candidatura nella lista attuale (la lista può essere stata ricaricata nel frattempo)
-      [o, items.find(x => x.row === o.row)].forEach(x => { if (x) { x.stato = stato; x.gestito = x.gestito || Date.now(); } });
-      try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {}
-      if (navigator.vibrate) navigator.vibrate(25); inCorso = false; toast(msg); disegna();
-      if ($('page').classList.contains('open') && aperto && aperto.row === o.row) apri(o.row, false);
-      setTimeout(() => carica(true), 2500);
-    };
-    try {
-      const j = await api({ action: 'decide', row: o.row, stato });
-      if (j.invito) o.invito = j.invito;
-      if (j.ok) return fatto(ok ? 'Approvato — mail con invito inviata' : 'Rifiutato — mail inviata');
-      throw new Error(j.error || 'Errore');
-    } catch (x) {
-      // la richiesta può essere andata a buon fine anche se la risposta non è arrivata: controllo sul foglio
-      inCorso = false; await carica(true);
-      const n = items.find(i => i.row === o.row);
-      if (n && n.stato !== 'In attesa') { toast(n.stato === 'Approvato' ? 'Approvato ✓' : 'Rifiutato ✓'); if ($('page').classList.contains('open')) apri(n.row, false); }
-      else { toast((x.message || 'Errore') + ' — riprova'); if (aperto) apri(o.row, false); }
+    // immediato: lo stato cambia subito sullo schermo, l'invio (invito + mail) continua in sottofondo
+    const o = aperto, stato = b.dataset.d, row = o.row; chiudiSheet();
+    const metti = (st, g) => { [o, items.find(x => x.row === row)].forEach(x => { if (x) { x.stato = st; x.gestito = g; } }); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} disegna(); if ($('page').classList.contains('open') && aperto && aperto.row === row) apri(row, false); };
+    metti(stato, Date.now()); if (navigator.vibrate) navigator.vibrate(25);
+    toast(ok ? 'Approvato ✓' : 'Rifiutato ✓');
+    for (let t = 0; t < 3; t++) {
+      try {
+        const j = await api({ action: 'decide', row, stato });
+        if (j.ok || /gestit/i.test(j.error || '')) { toast(ok ? 'Invito e mail inviati ✓' : 'Mail inviata ✓'); setTimeout(() => carica(true), 1500); return; }
+        throw new Error(j.error || 'Errore');
+      } catch (x) {
+        // la richiesta può essere andata a buon fine anche se la risposta non è arrivata: controllo sul foglio
+        const j2 = await api({ action: 'list' }).catch(() => null);
+        const n = j2 && j2.ok && j2.items.find(i => i.row === row);
+        if (n && n.stato !== 'In attesa') { toast(ok ? 'Invito e mail inviati ✓' : 'Mail inviata ✓'); return; }
+        if (t === 2) { metti('In attesa', ''); toast('Non è andata (' + (x.message || 'errore').slice(0, 40) + '): riprova'); }
+        else await new Promise(r => setTimeout(r, 1500));
+      }
     }
   };
 };
