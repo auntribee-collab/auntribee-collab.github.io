@@ -28,6 +28,12 @@ a{color:inherit;text-decoration:none}
 .d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 .lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .hidden{display:none!important}
+.lock{position:fixed;inset:0;z-index:50;background:#0B0A0E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:0 var(--pad)}
+.lock img{width:84px;opacity:.95}.lock h3{font:400 34px/1 Anton,Impact;letter-spacing:.02em;text-transform:uppercase}.lock p{color:var(--mut);font-size:14px;text-align:center;max-width:300px}
+.lock .fid{height:56px;padding:0 28px;background:var(--fg);color:#0B0A0E;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.lock .alt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lil)}
+.lock input{width:220px;height:52px;background:transparent;border:0;border-bottom:1px solid var(--rule2);color:var(--fg);font-size:22px;text-align:center;letter-spacing:.3em;outline:0}
+body.priv #main{filter:blur(24px)}
 .wrap{max-width:620px;margin:0 auto;min-height:100svh;padding:calc(env(safe-area-inset-top) + 8px) var(--pad) calc(env(safe-area-inset-bottom) + 30px)}
 /* accesso */
 .login{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) calc(env(safe-area-inset-bottom) + 28px);overflow:hidden}
@@ -193,6 +199,9 @@ a{color:inherit;text-decoration:none}
 </section>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet"><div class="in" id="sheet-in"></div></div>
+<div class="lock hidden" id="lock"><img src="../assets/logo.png" alt=""><h3>App bloccata</h3><p id="lock-p">Sblocca con Face ID per vedere le candidature.</p>
+<button class="fid" id="fid"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M9 9v1M15 9v1M12 9v4h-1M9 16c1.5 1 4.5 1 6 0"/></svg>Sblocca con Face ID</button>
+<input id="lock-pin" class="hidden" type="password" inputmode="text" autocomplete="off" placeholder="codice"><button class="alt" id="lock-alt">Usa il codice</button></div>
 <div class="toast" id="toast"><i></i><span id="toast-t"></span></div>
 
 <script>
@@ -219,7 +228,7 @@ function quando(ts) {
 const data = (ts) => new Date(ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /* accesso */
-function esci() { PIN = ''; try { caches.delete('aun-data'); } catch {} localStorage.removeItem('aun_pin'); localStorage.removeItem('aun_items'); items = []; $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
+function esci() { localStorage.removeItem('aun_bio'); localStorage.removeItem('aun_bio_no'); PIN = ''; try { caches.delete('aun-data'); } catch {} localStorage.removeItem('aun_pin'); localStorage.removeItem('aun_items'); items = []; $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
 $('enter').onclick = async () => {
   const v = $('pin').value.trim().toUpperCase(); if (!v) { $('lerr').textContent = 'Inserisci il codice staff.'; return; }
   $('enter-t').innerHTML = '<span class="ld"></span>'; $('lerr').textContent = ''; PIN = v;
@@ -398,7 +407,45 @@ async function apriVeloce(r) {
   await carica(true); if (items.find(x => x.row === r)) apri(r, false); else { chiudi(); toast('Candidatura non trovata'); }
 }
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.open && PIN) apriVeloce(e.data.open); });
-function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); salvaPin(); if (items.length) disegna();
+/* ---------- Face ID (passkey del telefono) ---------- */
+const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
+let bloccata = false, nascosta = 0;
+const bioOn = () => !!localStorage.getItem('aun_bio');
+async function bioPossibile() { try { return !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } }
+async function attivaBio() {
+  try {
+    const c = await navigator.credentials.create({ publicKey: { rp: { name: 'AUN Staff', id: location.hostname }, user: { id: rnd(16), name: 'staff', displayName: 'AUN Staff' }, challenge: rnd(32),
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }], authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000 } });
+    localStorage.setItem('aun_bio', b64u(c.rawId)); toast('Face ID attivo'); chiudiSheet();
+  } catch (x) { toast('Face ID non attivato'); }
+}
+function blocca() { if (!bioOn() || !PIN) return; bloccata = true; $('lock').classList.remove('hidden'); $('lock-pin').classList.add('hidden'); $('lock-p').textContent = 'Sblocca con Face ID per vedere le candidature.'; }
+function sblocca() { sessionStorage.removeItem('aun_lock_err'); bloccata = false; $('lock').classList.add('hidden'); $('lock-pin').value = ''; }
+$('fid').onclick = async () => {
+  try {
+    await navigator.credentials.get({ publicKey: { challenge: rnd(32), rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: unb64u(localStorage.getItem('aun_bio')) }], userVerification: 'required', timeout: 60000 } });
+    sblocca(); carica(true);
+  } catch { toast('Face ID non riuscito, riprova'); }
+};
+$('lock-alt').onclick = () => { $('lock-pin').classList.remove('hidden'); $('lock-pin').focus(); $('lock-p').textContent = 'Scrivi il codice staff e premi Invio.'; };
+$('lock-pin').onkeydown = async (e) => { if (e.key !== 'Enter') return; const v = $('lock-pin').value.trim().toUpperCase();
+  if (v === PIN) { try { const j = await api({ action: 'login' }); if (j.ok) { sblocca(); carica(true); return; } } catch {} } const n = +(sessionStorage.getItem('aun_lock_err') || 0) + 1; sessionStorage.setItem('aun_lock_err', n); $('lock-pin').value = '';
+  if (n >= 5) { sessionStorage.removeItem('aun_lock_err'); sblocca(); esci(); toast('Troppi tentativi: disconnesso'); } else toast('Codice non valido (' + (5 - n) + ' tentativi)'); };
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { nascosta = Date.now(); document.body.classList.add('priv'); }
+  else { document.body.classList.remove('priv'); if (nascosta && Date.now() - nascosta > 2 * 60 * 1000) blocca(); }
+});
+async function proponiBio() {
+  if (bioOn() || localStorage.getItem('aun_bio_no') || !(await bioPossibile())) return;
+  $('sheet').style.setProperty('--c', 'var(--lil)');
+  $('sheet-in').innerHTML = `<span class="lbl">Sicurezza</span><h3 class="d">Proteggi con Face ID</h3><p>Ogni volta che apri l'app (o ci torni dopo 2 minuti) ti chiede il Face ID. Se qualcuno prende il telefono, le candidature restano chiuse.</p>
+    <div class="bt"><button class="x" id="cx">Non ora</button><button class="b-ok" id="cy">Attiva</button></div>`;
+  $('scrim').classList.add('open'); $('sheet').classList.add('open');
+  $('cx').onclick = () => { localStorage.setItem('aun_bio_no', '1'); chiudiSheet(); }; $('cy').onclick = attivaBio;
+}
+function avvia() { if (bioOn()) blocca(); else setTimeout(proponiBio, 1500); $('login').classList.add('hidden'); $('main').classList.remove('hidden'); salvaPin(); if (items.length) disegna();
   const r0 = +new URLSearchParams(location.search).get('r'); if (r0) history.replaceState(null, '', './');
   if (r0) apriVeloce(r0); else daCache().then(() => carica(items.length > 0)); statoNotifiche().catch(() => {}); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && PIN) carica(true); });
