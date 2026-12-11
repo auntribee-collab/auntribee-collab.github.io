@@ -19,7 +19,11 @@
 :root{--bg:#0B0A0E;--bg2:#121017;--fg:#EDEAF3;--mut:#8A8597;--dim:#57525F;--rule:rgba(237,234,243,.09);--rule2:rgba(237,234,243,.17);--vio:#8B3DFF;--lil:#C9A8FF;--ok:#3EE08F;--no:#FF4D6A;--wait:#F5B83D;--pad:20px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--fg);font:400 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;overscroll-behavior-y:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;transition:transform .12s,opacity .12s}
+button:active{transform:scale(.97);opacity:.85}
+.row:active{transform:none}
+#pbody,#list{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.pact button.wait{opacity:.6;pointer-events:none}
 a{color:inherit;text-decoration:none}
 .d{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
 .lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
@@ -81,7 +85,7 @@ a{color:inherit;text-decoration:none}
 .search input{flex:1;background:none;border:0;outline:none;color:var(--fg);font:500 16px Inter}
 .search input::placeholder{color:var(--dim)}
 /* lista */
-.row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;padding:16px 0;border-bottom:1px solid var(--rule);text-align:left;animation:in .35s both}
+.row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;width:100%;padding:16px 0;border-bottom:1px solid var(--rule);text-align:left;animation:in .22s both}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
 .row:active{background:rgba(237,234,243,.03)}
 .mono{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--rule2);font:400 20px Anton;color:var(--lil)}
@@ -97,7 +101,7 @@ a{color:inherit;text-decoration:none}
 .sk{height:77px;border-bottom:1px solid var(--rule);background:linear-gradient(90deg,transparent,rgba(237,234,243,.04),transparent);background-size:200% 100%;animation:shm 1.3s infinite}
 @keyframes shm{to{background-position:-200% 0}}
 /* scheda: pagina a tutto schermo */
-.page{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .42s cubic-bezier(.2,.85,.2,1);will-change:transform}
+.page{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.85,.2,1);will-change:transform}
 .page.open{transform:none}
 .ptop{flex:none;display:flex;align-items:center;justify-content:space-between;height:calc(env(safe-area-inset-top) + 56px);padding:env(safe-area-inset-top) var(--pad) 0;border-bottom:1px solid var(--rule)}
 .ptop button{display:flex;align-items:center;gap:6px;height:44px;font-size:14px;font-weight:600;color:var(--mut)}
@@ -196,7 +200,7 @@ const API = 'https://script.google.com/macros/s/AKfycbyyez0eCxmULaXQZLBeKNred4rq
 const $ = (id) => document.getElementById(id);
 const COL = { 'In attesa': 'var(--wait)', 'Approvato': 'var(--ok)', 'Rifiutato': 'var(--no)' };
 const LBL = { 'In attesa': 'Da valutare', 'Approvato': 'Approvato', 'Rifiutato': 'Rifiutato' };
-let PIN = localStorage.getItem('aun_pin') || '', items = [], filtro = 'In attesa', aperto = null;
+let PIN = localStorage.getItem('aun_pin') || '', items = (() => { try { return JSON.parse(localStorage.getItem('aun_items') || '[]'); } catch { return []; } })(), filtro = 'In attesa', aperto = null;
 
 async function api(body) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ ...body, pin: PIN }) });
@@ -215,7 +219,7 @@ function quando(ts) {
 const data = (ts) => new Date(ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /* accesso */
-function esci() { PIN = ''; localStorage.removeItem('aun_pin'); $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
+function esci() { PIN = ''; localStorage.removeItem('aun_pin'); localStorage.removeItem('aun_items'); items = []; $('main').classList.add('hidden'); $('login').classList.remove('hidden'); }
 $('enter').onclick = async () => {
   const v = $('pin').value.trim().toUpperCase(); if (!v) { $('lerr').textContent = 'Inserisci il codice staff.'; return; }
   $('enter-t').innerHTML = '<span class="ld"></span>'; $('lerr').textContent = ''; PIN = v;
@@ -232,7 +236,7 @@ async function carica(silenzioso) {
   $('ref').classList.add('spin');
   let j = null, err = null;
   for (let t = 0; t < 2 && !j; t++) { try { j = await api({ action: 'list' }); } catch (e) { err = e; if (PIN && t === 0) await new Promise(r => setTimeout(r, 1200)); } }
-  if (j && j.ok) { items = j.items; try { disegna(); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
+  if (j && j.ok) { items = j.items; try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} try { disegna(); if (aperto && $('page').classList.contains('open') && !inCorso) apri(aperto.row, false); } catch (e) { toast('Errore di visualizzazione: ' + e.message); } }
   else if (j && !j.ok) toast('Errore: ' + (j.error || 'sconosciuto'));
   else if (PIN) toast('Connessione non riuscita (' + ((err && err.message) || '?').slice(0, 60) + ')');
   $('ref').classList.remove('spin');
@@ -303,6 +307,7 @@ document.addEventListener('click', async (e) => {
 });
 
 /* approva / rifiuta */
+let inCorso = false;
 function chiudiSheet() { $('scrim').classList.remove('open'); $('sheet').classList.remove('open'); }
 $('scrim').onclick = chiudiSheet;
 $('pact').onclick = (e) => {
@@ -316,15 +321,21 @@ $('pact').onclick = (e) => {
   $('scrim').classList.add('open'); $('sheet').classList.add('open');
   $('cx').onclick = chiudiSheet;
   $('cy').onclick = async () => {
-    $('cy').innerHTML = '<span class="ld"></span>'; $('cy').disabled = $('cx').disabled = true;
+    const o = aperto, stato = b.dataset.d; chiudiSheet(); inCorso = true;
+    $('pact').innerHTML = `<button class="${ok ? 'b-ok' : 'b-no'} wait"><span class="ld"></span>${ok ? 'Approvo…' : 'Rifiuto…'}</button>`; $('pact').style.gridTemplateColumns = '1fr';
+    const fatto = (msg) => { o.stato = stato; o.gestito = o.gestito || Date.now(); try { localStorage.setItem('aun_items', JSON.stringify(items)); } catch {} if (navigator.vibrate) navigator.vibrate(25); inCorso = false; toast(msg); disegna(); if (aperto === o) apri(o.row, false); };
     try {
-      const j = await api({ action: 'decide', row: aperto.row, stato: b.dataset.d });
-      if (!j.ok) throw new Error(j.error);
-      aperto.stato = b.dataset.d; aperto.gestito = Date.now(); if (j.invito) aperto.invito = j.invito;
-      if (navigator.vibrate) navigator.vibrate(25);
-      chiudiSheet(); toast(ok ? 'Approvato — mail con invito inviata' : 'Rifiutato — mail inviata');
-      disegna(); apri(aperto.row, false);
-    } catch (x) { chiudiSheet(); toast(x.message || 'Errore, riprova'); }
+      const j = await api({ action: 'decide', row: o.row, stato });
+      if (j.invito) o.invito = j.invito;
+      if (j.ok) return fatto(ok ? 'Approvato — mail con invito inviata' : 'Rifiutato — mail inviata');
+      throw new Error(j.error || 'Errore');
+    } catch (x) {
+      // la richiesta può essere andata a buon fine anche se la risposta non è arrivata: controllo sul foglio
+      inCorso = false; await carica(true);
+      const n = items.find(i => i.row === o.row);
+      if (n && n.stato !== 'In attesa') { toast(n.stato === 'Approvato' ? 'Approvato ✓' : 'Rifiutato ✓'); if (aperto) apri(n.row, false); }
+      else { toast((x.message || 'Errore') + ' — riprova'); if (aperto) apri(o.row, false); }
+    }
   };
 };
 
@@ -368,7 +379,7 @@ async function attivaNotifiche() {
   } catch (x) { toast(x.message || 'Errore, riprova'); }
 }
 $('bell').onclick = attivaNotifiche; $('nbar').onclick = attivaNotifiche;
-function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); carica().then(() => { const r = +new URLSearchParams(location.search).get('r'); if (r) { history.replaceState(null, '', './'); apri(r); } }); statoNotifiche().catch(() => {}); }
+function avvia() { $('login').classList.add('hidden'); $('main').classList.remove('hidden'); if (items.length) disegna(); carica(items.length > 0).then(() => { const r = +new URLSearchParams(location.search).get('r'); if (r) { history.replaceState(null, '', './'); apri(r); } }); statoNotifiche().catch(() => {}); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && PIN) carica(true); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 PIN ? avvia() : esci();
