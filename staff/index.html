@@ -156,6 +156,7 @@ body.priv #main{filter:blur(24px)}
 .sheet .bt{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
 .sheet .bt button{height:54px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;justify-content:center}
 .sheet .x{border:1px solid var(--rule2)}
+.sheet .em{display:block;margin:4px 0 18px}.sheet .em span{display:block;font-size:12px;color:var(--dim);margin-bottom:6px}.sheet .em input{width:100%;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--rule2);border-radius:0;color:var(--fg);font:500 17px Inter;outline:none}.sheet .em input:focus{border-color:var(--lil)}
 .ld{display:inline-block;width:18px;height:18px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite}
 .toast{position:fixed;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:30;max-width:580px;margin:0 auto;padding:15px 16px;background:var(--fg);color:#0B0A0E;font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}
 .toast.on{transform:none;opacity:1}
@@ -298,7 +299,7 @@ function apri(row, push = true) {
   $('pact').classList.remove('hidden');
   $('pact').style.gridTemplateColumns = attesa ? '' : '1fr';
   $('pact').innerHTML = attesa ? `<button class="b-no" data-d="Rifiutato">Rifiuta</button><button class="b-ok" data-d="Approvato">Approva<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`
-    : `<button class="b-rs" data-rs="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/><path d="M8 9h8M8 12h5"/></svg>${o.stato === 'Approvato' ? 'Rinvia mail con nuovo invito' : 'Rinvia mail di risposta'}</button>`;
+    : `<button class="b-rs" data-rs="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.2V4z"/><path d="M8 9h8M8 12h5"/></svg>${o.stato === 'Approvato' ? 'Cambia email / rinvia invito' : 'Cambia email / rinvia mail'}</button>`;
   if (push && !$('page').classList.contains('open')) history.pushState({ p: 1 }, ''); $('page').classList.add('open');
 }
 function chiudi() { $('page').classList.remove('open'); aperto = null; }
@@ -357,16 +358,20 @@ function rinvia() {
   $('sheet').style.setProperty('--c', 'var(--lil)');
   $('sheet-in').innerHTML = `<span class="lbl">Rinvia mail</span><h3 class="d">Rinviare a ${n}?</h3>
     <p>${ok ? 'Riceverà di nuovo la mail di benvenuto con un <b style="color:var(--fg)">nuovo invito personale</b> (valido 7 giorni, una sola volta). Il vecchio link resta valido finché non scade.' : 'Riceverà di nuovo la mail di risposta.'}</p>
+    <label class="em"><span>Email a cui inviare (correggila se è sbagliata)</span><input id="rs-em" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(get(aperto, 'Indirizzo email'))}"></label>
     <div class="bt"><button class="x" id="cx">Annulla</button><button class="b-ok" id="cy">Rinvia</button></div>`;
   $('scrim').classList.add('open'); $('sheet').classList.add('open');
   $('cx').onclick = chiudiSheet;
   $('cy').onclick = async () => {
     $('cy').innerHTML = '<span class="ld"></span>'; $('cy').disabled = $('cx').disabled = true;
     try {
-      const j = await api({ action: 'resend', row: aperto.row });
+      const em = ($('rs-em').value || '').trim().toLowerCase(), vecchia = get(aperto, 'Indirizzo email').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { $('cy').innerHTML = 'Rinvia'; $('cy').disabled = $('cx').disabled = false; toast('Email non valida'); return; }
+      const j = await api(em !== vecchia ? { action: 'resend', row: aperto.row, email: em } : { action: 'resend', row: aperto.row });
+      if (j.ok && em !== vecchia) { const c = aperto.campi.find(x => x[0] === 'Indirizzo email'); if (c) c[1] = em; else aperto.campi.push(['Indirizzo email', em]); }
       if (!j.ok) throw new Error(j.error);
       if (j.invito) aperto.invito = j.invito;
-      chiudiSheet(); toast(ok ? 'Mail rinviata con nuovo invito' : 'Mail rinviata'); apri(aperto.row, false);
+      chiudiSheet(); toast((ok ? 'Mail rinviata con nuovo invito' : 'Mail rinviata') + ' a ' + em); apri(aperto.row, false);
     } catch (x) { chiudiSheet(); toast(x.message || 'Errore, riprova'); }
   };
 }
