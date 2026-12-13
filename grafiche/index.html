@@ -103,15 +103,6 @@ footer p{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-trans
 footer small{display:block;margin-top:8px;color:var(--fumo)}
 
 
-/* apertura: lastra di marmo che si spacca */
-#lastra{position:fixed;inset:0;z-index:100;pointer-events:auto;cursor:pointer}
-#lastra .pz{position:absolute;inset:-1px;background:url(deco/marmo.webp) center/cover;will-change:transform,opacity}
-#lastra .pz::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--a),rgba(255,255,255,.18),rgba(40,10,80,.28))}
-#lastra svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lastra path{fill:none;stroke:#A866FF;stroke-width:2.2;filter:drop-shadow(0 0 6px #8B3DFF);stroke-dasharray:1;stroke-dashoffset:1;animation:crepa .38s .25s ease-out forwards}
-@keyframes crepa{to{stroke-dashoffset:0}}
-#lastra.via svg{opacity:0;transition:opacity .15s}
-#lastra.via{pointer-events:none}
 @media (max-width:600px){
   .hero{min-height:auto;padding-top:min(104vw,460px);padding-bottom:70px;clip-path:polygon(0 0,100% 0,100% 96%,0 100%)}
   .hero .fondo{width:116vw;top:-2vw}
@@ -206,34 +197,6 @@ document.querySelectorAll('.versione').forEach((g) => g.addEventListener('click'
   m.querySelector('.scarica').href = `file/AUN_${n}${v}.png`;
 }));
 
-// apertura: la lastra di marmo si crepa e va in pezzi (una volta per visita)
-(function () {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aun_lastra')) return;
-  sessionStorage.setItem('aun_lastra', '1');
-  const L = document.createElement('div'); L.id = 'lastra'; document.body.appendChild(L);
-  const W = innerWidth, H = innerHeight, cx = W * .5, cy = H * .42, R = Math.hypot(W, H);
-  const n = 11, inner = [], outer = [], rnd = (a, b) => a + Math.random() * (b - a);
-  for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2 + rnd(-.18, .18), r1 = rnd(.09, .2) * R;
-    inner.push([cx + Math.cos(t) * r1, cy + Math.sin(t) * r1]); outer.push([cx + Math.cos(t + rnd(-.08, .08)) * R, cy + Math.sin(t + rnd(-.08, .08)) * R]); }
-  const pct = (p) => `${(p[0] / W * 100).toFixed(2)}% ${(p[1] / H * 100).toFixed(2)}%`;
-  const pezzi = [];
-  const mid = inner.map((p, i) => [(p[0] + outer[i][0]) / 2 + rnd(-28, 28), (p[1] + outer[i][1]) / 2 + rnd(-28, 28)]);
-  for (let i = 0; i < n; i++) { const j = (i + 1) % n;
-    pezzi.push([[cx, cy], inner[i], inner[j]]);
-    pezzi.push([inner[i], mid[i], outer[i], outer[j], mid[j], inner[j]]); }
-  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
-  for (const p of pezzi) svg += `<path pathLength="1" d="M${p.map((q) => q.join(' ')).join(' L')} Z"/>`;
-  L.innerHTML = pezzi.map((p, k) => `<div class="pz" style="clip-path:polygon(${p.map(pct).join(',')});--a:${rnd(0, 360) | 0}deg"></div>`).join('') + svg + '</svg>';
-  const via = () => {
-    if (L.classList.contains('via')) return; L.classList.add('via');
-    L.querySelectorAll('.pz').forEach((el, k) => { const p = pezzi[k], mx = p.reduce((a, q) => a + q[0], 0) / p.length, my = p.reduce((a, q) => a + q[1], 0) / p.length;
-      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1, f = rnd(.9, 1.5) * R * .55;
-      el.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx / d * f}px, ${dy / d * f + H * .25}px) rotate(${rnd(-50, 50)}deg) scale(${rnd(.7, .95)})`, opacity: 0 }],
-        { duration: rnd(850, 1250), delay: d / R * 160, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }); });
-    setTimeout(() => L.remove(), 1600);
-  };
-  L.addEventListener('click', via); setTimeout(via, 700);
-})();
 </script>
 </body>
 </html>
