@@ -5,128 +5,134 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>AUN · Guida admin</title>
-<meta name="theme-color" content="#0b0516">
+<meta name="theme-color" content="#07030f">
 <link rel="icon" href="../assets/icon192.png">
 <link rel="apple-touch-icon" href="../assets/icon180.png">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#07030f;--viola:#8B3DFF;--elettrico:#A866FF;--lilla:#DCC6FF;--marmo:#F3F0F8;--fumo:#9C93AE}
+:root{--ink:#07030f;--viola:#8B3DFF;--elettrico:#A866FF;--lilla:#DCC6FF;--fumo:#A59CB8;--rosso:#ff4d79}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ink);color:var(--marmo);font:500 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-body{min-height:100svh;overflow-x:hidden;display:flex;justify-content:center}
-/* sfondo: colori che si muovono piano */
-.bg{position:fixed;inset:-20%;z-index:-2;background:
- radial-gradient(40% 35% at 20% 15%,#6a22ff 0,transparent 70%),
- radial-gradient(35% 30% at 85% 30%,#b04dff 0,transparent 70%),
- radial-gradient(45% 40% at 50% 95%,#4b16c9 0,transparent 70%),var(--ink);
- filter:blur(40px) saturate(1.1);animation:gira 18s ease-in-out infinite alternate}
+html,body{height:100%;background:var(--ink);color:#fff;font:500 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.bg{position:fixed;inset:-20%;background:radial-gradient(40% 35% at 20% 15%,#6a22ff,transparent 70%),radial-gradient(35% 30% at 85% 30%,#b04dff,transparent 70%),radial-gradient(45% 40% at 50% 95%,#4b16c9,transparent 70%),var(--ink);filter:blur(40px);animation:gira 18s ease-in-out infinite alternate}
 @keyframes gira{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
-.bg2{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,3,15,.25),rgba(7,3,15,.75) 60%,var(--ink));}
-.grana{position:fixed;inset:0;z-index:-1;opacity:.08;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main{width:100%;max-width:470px;padding:max(48px,env(safe-area-inset-top)) 20px 40px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.avatar{position:relative;width:118px;height:118px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#fff,var(--viola),#2b0f5c,var(--elettrico),#fff);box-shadow:0 0 0 6px rgba(139,61,255,.15),0 18px 50px rgba(139,61,255,.55);animation:su .6s ease-out both}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-h1{margin-top:18px;font:400 clamp(40px,11vw,48px)/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;animation:su .6s .05s ease-out both}
-.tag{margin-top:6px;font-size:14px;color:var(--lilla);font-weight:600;animation:su .6s .1s ease-out both}
-.bio{margin-top:12px;max-width:36ch;text-wrap:balance;font-size:15px;color:var(--fumo);animation:su .6s .15s ease-out both}
-.lista{width:100%;margin-top:30px;display:flex;flex-direction:column;gap:14px}
-.lista{gap:12px}
-details.card{width:100%;border-radius:24px;color:#fff;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);animation:su .6s ease-out both;text-align:left;transition:border-color .2s}
-details.card[open]{border-color:rgba(168,102,255,.6)}
-summary{list-style:none;display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;user-select:none}
-summary::-webkit-details-marker{display:none}
-.ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--elettrico),#5a1fd1);box-shadow:0 8px 20px rgba(139,61,255,.45)}
-.ico svg{width:26px;height:26px}
-.txt{flex:1;min-width:0}
-.txt b{display:block;font:400 23px/1.05 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
-.txt small{display:block;margin-top:5px;font-size:13.5px;color:var(--fumo)}
-.freccia{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);transition:transform .25s,background .2s}
-.freccia svg{width:18px;height:18px}
-details[open] .freccia{transform:rotate(180deg);background:var(--viola)}
-.corpo{padding:2px 18px 20px;color:#CFC7DE;font-size:15px}
-.corpo>p{margin-bottom:14px}
-.voci{list-style:none;display:flex;flex-direction:column;gap:10px}
-.voci li{position:relative;padding:12px 14px 12px 48px;border-radius:14px;background:rgba(255,255,255,.05)}
-.voci li strong{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
-.voci li .n{position:absolute;left:12px;top:12px;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:800 12px Inter;color:#fff;background:linear-gradient(145deg,var(--elettrico),var(--viola))}
-.voci li.rosso .n{background:#ff4d79}
-.voci li.rosso strong{color:#ff8aa6}
-.coppia{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin-top:6px;font-size:14px}
-.coppia em{font-style:normal;font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--lilla);padding-top:3px}
-.ruoli{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.ruoli div{padding:12px 8px;border-radius:14px;background:rgba(255,255,255,.05);text-align:center}
-.ruoli div.io{background:linear-gradient(145deg,rgba(168,102,255,.35),rgba(139,61,255,.15));box-shadow:inset 0 0 0 1px rgba(168,102,255,.6)}
-.ruoli i{display:block;font-style:normal;font-size:22px}
-.ruoli b{display:block;margin-top:4px;font:400 17px Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;text-transform:uppercase}
-.ruoli span{display:block;margin-top:4px;font-size:12px;color:var(--fumo);line-height:1.35}
-.nota{margin-top:14px;padding:12px 14px;border-radius:14px;font-size:14px;color:#fff;background:rgba(139,61,255,.18);box-shadow:inset 3px 0 0 var(--viola)}
-.tutti{margin-top:22px}
-footer{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--fumo);font-size:12px}
-footer img{width:34px;opacity:.9}
-@keyframes su{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.app{position:fixed;inset:0;display:grid;place-items:center}
+.tel{position:relative;width:100%;height:100%;max-width:440px;overflow:hidden;background:rgba(7,3,15,.55);touch-action:pan-y}
+@media (min-width:600px){.tel{height:min(92svh,880px);border-radius:34px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 10px rgba(255,255,255,.03)}}
+/* barre in alto */
+.barre{position:absolute;z-index:5;left:14px;right:14px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px}
+.barre i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.barre i b{display:block;height:100%;width:0;background:#fff;transition:width .35s}
+.barre i.si b{width:100%}
+.su{position:absolute;z-index:5;left:14px;right:14px;top:calc(max(12px,env(safe-area-inset-top)) + 14px);display:flex;align-items:center;gap:10px}
+.su img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--viola)}
+.su .cap{flex:1;min-width:0}
+.su .cap b{display:block;font-size:14px}.su .cap small{display:block;font-size:12px;color:var(--fumo)}
+.btn-ind{height:34px;padding:0 14px;border-radius:99px;border:0;font:700 13px Inter;color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+/* slide */
+.slide{position:absolute;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 74px) 24px 110px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(30px) scale(.98);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.via{transform:translateX(-30px) scale(.98)}
+.cap-t{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font:800 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--lilla);background:rgba(139,61,255,.2);box-shadow:inset 0 0 0 1px rgba(168,102,255,.4)}
+.slide h2{margin-top:16px;font:400 clamp(44px,13vw,62px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.slide h2 em{font-style:normal;color:var(--elettrico)}
+.slide .lead{margin-top:14px;font-size:17px;color:#DDD5EA}
+.num{font:400 120px/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:2px var(--elettrico);margin-bottom:6px}
+.lucc{margin-top:18px;display:grid;place-items:center;width:84px;height:84px;border-radius:26px;color:#fff;background:linear-gradient(145deg,#ff6b8f,#d01c52);box-shadow:0 14px 40px rgba(255,77,121,.5)}.lucc svg{width:42px;height:42px}
+.rossa .num{-webkit-text-stroke-color:var(--rosso)}.rossa h2{color:#ff9ab3}
+.blocchi{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.blk{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.blk em{display:block;font-style:normal;font:800 11px Inter;letter-spacing:.12em;color:var(--lilla);margin-bottom:4px}
+.blk.fai{background:linear-gradient(135deg,rgba(168,102,255,.32),rgba(139,61,255,.12));box-shadow:inset 0 0 0 1px rgba(168,102,255,.45)}
+.rossa .blk.fai{background:linear-gradient(135deg,rgba(255,77,121,.3),rgba(255,77,121,.1));box-shadow:inset 0 0 0 1px rgba(255,77,121,.5)}
+.lista{margin-top:20px;list-style:none;display:flex;flex-direction:column;gap:9px}
+.lista li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.07);font-size:14.5px;color:#D6CEE4;opacity:0;transform:translateY(10px)}
+.on .lista li{animation:entra .45s ease-out forwards}
+.lista li span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font:800 12px Inter;background:linear-gradient(145deg,var(--elettrico),var(--viola))}
+.lista li b{display:block;color:#fff;font-size:15px}
+.lista li.r span{background:var(--rosso)}
+@keyframes entra{to{opacity:1;transform:none}}
+.cover{align-items:center;text-align:center}
+.cover .av{width:120px;height:120px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#fff,var(--viola),#2b0f5c,var(--elettrico),#fff);box-shadow:0 18px 60px rgba(139,61,255,.6)}
+.cover .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.cover h2{font-size:clamp(58px,17vw,84px)}
+.cover .cap-t{align-self:center;margin-top:20px}
+.tocca{position:absolute;left:0;right:0;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 40px);display:flex;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--fumo);animation:pulsa 1.8s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.4}}
+/* navigazione */
+.zona{position:absolute;z-index:3;top:80px;bottom:90px;width:35%}.zona.sx{left:0}.zona.dx{right:0;width:65%}
+.giu{position:absolute;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
+.giu button{flex:1;height:50px;border-radius:16px;border:0;cursor:pointer;font:700 15px Inter;color:#fff;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;gap:8px}
+.giu button.avanti{flex:2;background:linear-gradient(145deg,var(--elettrico),var(--viola));box-shadow:0 10px 26px rgba(139,61,255,.45)}
+.giu button:disabled{opacity:.35}
+.giu svg{width:18px;height:18px}
+/* indice */
+.ind{position:absolute;z-index:8;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 20px) 18px 20px;background:rgba(7,3,15,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .25s;overflow:auto}
+.ind.on{opacity:1;pointer-events:auto}
+.ind h3{font:400 40px/1 Anton,Impact,sans-serif;text-transform:uppercase;margin:4px 0 18px}
+.ind button.cap{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin-bottom:10px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.ind .cap i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;font:400 20px Anton,Impact,sans-serif;font-style:normal;background:linear-gradient(145deg,var(--elettrico),#5a1fd1)}
+.ind .cap b{display:block;font:400 20px Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.ind .cap small{color:var(--fumo);font-size:13px}
+.chiudi{position:absolute;right:16px;top:calc(max(12px,env(safe-area-inset-top)) + 16px);width:40px;height:40px;border-radius:50%;border:0;color:#fff;background:rgba(255,255,255,.12);font-size:20px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lista li{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="bg2"></div><div class="grana"></div>
-<main>
-  <div class="avatar"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt="AUN"></div>
-  <h1>GUIDA ADMIN</h1>
-  <div class="tag">AUN · solo staff</div>
-  <p class="bio">Cosa fa un admin, come si applicano le regole e come ci si comporta. Tocca una scheda per aprirla.</p>
-  <div class="lista" id="lista"></div>
-  <footer><img src="../assets/logo.png" alt=""><span>AUN · Staff</span></footer>
-</main>
+<div class="bg"></div>
+<div class="app"><div class="tel" id="tel">
+  <div class="barre" id="barre"></div>
+  <div class="su"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""><div class="cap"><b>AUN · Guida admin</b><small id="capitolo">Inizio</small></div><button class="btn-ind" id="apriInd">Indice</button></div>
+  <div id="slides"></div>
+  <div class="zona sx" id="zsx"></div><div class="zona dx" id="zdx"></div>
+  <div class="giu"><button id="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Indietro</button><button class="avanti" id="av"><span>Inizia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  <div class="ind" id="indice"><button class="chiudi" id="chiudiInd" aria-label="Chiudi">✕</button><h3>Indice</h3><div id="capList"></div></div>
+</div></div>
 <script>
-const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const FR=S('<path d="m6 9 6 6 6-6"/>');
-const V=(a)=>'<ul class="voci">'+a.map((x,i)=>`<li${x[2]?' class="rosso"':''}><span class="n">${x.n??(i+1)}</span><strong>${x[0]}</strong>${x[1]}</li>`).join('')+'</ul>';
-const REG=[['Non siamo Tinder','Avance, battutine, commenti su ragazze o ragazzi, DM per provarci.','Espulsione subito, nessun avviso. Avvisi i Founder con le prove.',1],
+const L=(a)=>'<ul class="lista">'+a.map((x,i)=>`<li${x[2]?' class="r"':''} style="animation-delay:${.08+i*.06}s"><span>${i+1}</span><div><b>${x[0]}</b>${x[1]}</div></li>`).join('')+'</ul>';
+const REG=[['Non siamo Tinder','Avance, battutine, commenti su ragazze o ragazzi, DM per provarci.','Espulsione subito, senza avviso. Avvisi i Founder con le prove.',1],
 ['Rispetto, sempre','Insulti, discriminazioni, drama che va avanti.','Messaggio cancellato e avviso. Se continua, timeout.'],
 ['Resta in AUN','Screenshot, clip o vocali del server pubblicati fuori.','Chiedi di toglierli e dai un avviso. Se lo rifà, espulsione.'],
 ['Il tuo invito è solo tuo',"Persone entrate con l'invito di un altro.",'Il nuovo entrato esce e si candida. Avviso a chi ha passato il link.'],
-['Niente spam né pubblicità','Link, inviti ad altri server, autopromozione senza permesso.','Messaggio cancellato e avviso. Account bot o solo spam: fuori.'],
+['Niente spam','Link, inviti ad altri server, autopromozione senza permesso.','Messaggio cancellato e avviso. Account bot o solo spam: fuori.'],
 ['Ogni cosa al suo posto','Chat scritte nei canali da leggere.','Sposti la conversazione in 💬 generale, con gentilezza. Non è un avviso.'],
 ['Vocali puliti','Rumori, musica, soundboard a raffica.','Chiedi di smettere. Se continua, lo silenzi o lo sposti.'],
 ['Gioco leale','Cheat, glitch, scorrettezze in partita o nei tornei.','Fuori dal torneo e avviso. Cheat confermato: espulsione.'],
-['Contenuti adatti a tutti','Contenuti espliciti, violenti o illegali.','Messaggio cancellato subito. Illegale o grave: espulsione e segnalazione a Discord.'],
+['Contenuti adatti a tutti','Contenuti espliciti, violenti o illegali.','Messaggio cancellato subito. Grave o illegale: espulsione e segnalazione a Discord.'],
 ['Lo staff decide','Chi contesta in pubblico una decisione.','Rimandi al 🎫 supporto. Non si discute in chat generale.']];
-const SEZ=[
-{t:'Il tuo ruolo',d:'Dove stai nello staff',i:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',c:`<div class="ruoli"><div><i>👑</i><b>Founder</b><span>Ultima parola, ban, nuovo staff</span></div><div class="io"><i>💎</i><b>Admin</b><span>Avvisi, sanzioni, ticket, candidature</span></div><div><i>🛡️</i><b>Mod</b><span>Ordine in chat e vocali</span></div></div>`+V([['Stessa regola per tutti','Amici, streamer, ragazze, ragazzi: nessun trattamento speciale.'],['Prima i fatti, poi la decisione',"Leggi la chat, chiedi a chi c'era, salva le prove."],['In privato, non in pubblico','Si richiama in DM o in ticket, mai davanti a tutti.']])},
-{t:'I tuoi compiti',d:'Cosa deve fare un admin',i:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11"/>',c:V([
-['Esserci ogni giorno','Passa sul server almeno una volta al giorno: chat, vocali, ticket.'],
-['Accogliere i nuovi','Saluta chi entra in 💬 generale e spiegagli dove trovare regole e stanze.'],
-['Controllare chat e vocali','Fermi subito drama, spam e comportamenti fuori regola.'],
-['Rispondere ai ticket','Entro 24 ore, anche solo per dire che ci stai lavorando.'],
-['Valutare le candidature',"Dall'app staff. Nel dubbio chiedi a un altro admin prima di approvare."],
-['Segnare ogni sanzione','Solo nella chat della categoria ⚙️ STAFF: nome, data, regola, cosa è successo, prova. Mai nei canali pubblici.'],
-['Guidare i Mod','Rispondi alle loro segnalazioni e prendi tu le decisioni che spettano a te.'],
-['Avvisare i Founder','Per regola 01, cheat, contenuti illegali e ogni ban definitivo.'],
-['Tenere viva la tribe','Gioca, entra in vocale, proponi partite e tornei. Lo staff dà il ritmo.'],
-['Leggere la chat staff','Resta aggiornato sulle decisioni e sugli avvisi già dati.']])},
-{t:'Le 10 regole',d:'Cosa guardi e cosa fai',i:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/>',c:'<p>La prima volta che una regola viene infranta:</p><ul class="voci">'+REG.map((r,i)=>`<li${r[3]?' class="rosso"':''}><span class="n">${String(i+1).padStart(2,'0')}</span><strong>${r[0]}</strong><div class="coppia"><em>GUARDI</em><span>${r[1]}</span><em>FAI</em><span>${r[2]}</span></div></li>`).join('')+'</ul><div class="nota">Una situazione non rientra in nessuna regola? Non inventare punizioni: chiedi agli altri admin o ai Founder.</div>'},
-{t:'Avvisi e sanzioni',d:'Prima avvisi, poi allontani',i:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',c:V([
-['Richiamo a voce','Cose piccole: canale sbagliato, rumore in vocale. Non conta come avviso.'],
-['Avviso scritto','In DM o in ticket: quale regola, cosa è successo, cosa succede se si ripete.'],
-['Timeout','Da 1 ora a 1 giorno, se ripete la stessa cosa dopo l\'avviso.'],
-['Espulsione','Al terzo episodio, o subito per regola 01, cheat confermato o contenuti illegali.',1],
-['Ban definitivo','Solo con l\'ok di un Founder.',1]])+'<div class="nota">La regola 01 è l\'unica senza avviso. Avvisi e sanzioni restano tra la persona, gli admin e i Founder: non si annunciano al gruppo.</div>'},
-{t:'Comportamento',d:'Lo staff dà l\'esempio',i:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',c:V([
-['Niente avance, mai','La regola 01 vale doppio per lo staff: chi ci prova perde il ruolo ed esce.',1],
-['Il ruolo non vince le discussioni','Se sei coinvolto tu, decide un altro admin.'],
-['Niente favoritismi','Amici e compagni di squadra seguono le regole di tutti.'],
-['Riservatezza assoluta',"Quello che succede nello staff non si racconta al gruppo. Se qualcuno sbaglia, avvisi o sanzioni, se ne parla solo tra admin e Founder: gli altri membri non devono sapere nulla.",1],
-['Contieni i discorsi','Se in chat partono voci o domande su una sanzione, non confermare e non spiegare. Chiudi il discorso e, se serve, sposta in privato o in ticket.'],
-['Niente screenshot dello staff','Niente screenshot della categoria staff, niente nomi di chi è stato avvisato.'],
-['Presenza','Se sparisci per più di una settimana, avvisa i Founder.'],
-['Tono','Fermo ma educato, anche con chi ti insulta. Se ti scaldi, passa il caso a un altro admin.']])},
-{t:'Ticket e candidature',d:'Supporto, inviti, privacy',i:'<path d="M3 9a3 3 0 0 0 0 6v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3a3 3 0 0 0 0-6V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z"/><path d="M13 5v14" stroke-dasharray="2 3"/>',c:V([
-['Ticket in 🎫 supporto','Rispondi entro 24 ore. Ascolta entrambe le parti. Chiudi scrivendo cosa hai deciso e perché.'],
-['Candidature',"Profilo reale e voglia di giocare, non di rimorchiare. Nel dubbio non approvare da solo."],
-['Inviti','Ogni invito vale per una persona sola. Email sbagliata? «Cambia email / rinvia invito» nell\'app staff.'],
-['Privacy','I dati di chi si candida non escono mai dallo staff.']])}];
-document.getElementById('lista').innerHTML=SEZ.map((x,n)=>`<details class="card" style="animation-delay:${.2+n*.06}s"><summary><span class="ico">${S(x.i)}</span><span class="txt"><b>${x.t}</b><small>${x.d}</small></span><span class="freccia">${FR}</span></summary><div class="corpo">${x.c}</div></details>`).join('');
-document.querySelectorAll('details.card').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){document.querySelectorAll('details.card').forEach(o=>{if(o!==d)o.open=false});setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)}}));
+const S=[
+{c:'Inizio',cover:1,h:`<div class="av"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""></div><span class="cap-t">Solo staff</span><h2>Guida<br><em>admin</em></h2><p class="lead">Cosa fai, come applichi le regole e come ti comporti. Due minuti, una slide alla volta.</p><div class="tocca">Tocca a destra per andare avanti →</div>`},
+{c:'Compiti',h:`<span class="cap-t">I tuoi compiti · 1/2</span><h2>Cosa <em>fai</em></h2>`+L([['Esserci ogni giorno','Almeno un passaggio al giorno: chat, vocali, ticket.'],['Accogliere i nuovi','Saluta chi entra in 💬 generale e mostragli regole e stanze.'],['Controllare chat e vocali','Fermi subito drama, spam e comportamenti fuori regola.'],['Rispondere ai ticket','Entro 24 ore, anche solo per dire che ci stai lavorando.'],['Valutare le candidature',"Dall'app staff. Nel dubbio chiedi a un altro admin."]])},
+{c:'Compiti',h:`<span class="cap-t">I tuoi compiti · 2/2</span><h2>Cosa <em>fai</em></h2>`+L([['Segnare ogni sanzione','Solo nella chat ⚙️ STAFF: nome, data, regola, prova.'],['Guidare i Mod','Rispondi alle loro segnalazioni e decidi quello che spetta a te.'],['Avvisare i Founder','Regola 01, cheat, contenuti illegali, ogni ban definitivo.'],['Tenere viva la tribe','Gioca, entra in vocale, proponi partite e tornei.'],['Leggere la chat staff','Resta aggiornato su decisioni e avvisi già dati.']])},
+...REG.map((r,i)=>({c:'Regole',h:`<div class="${r[3]?'rossa':''}"><span class="cap-t">Regola</span><div class="num" style="margin-top:14px">${String(i+1).padStart(2,'0')}</div><h2>${r[0]}</h2><div class="blocchi"><div class="blk"><em>COSA GUARDI</em>${r[1]}</div><div class="blk fai"><em>COSA FAI ${r[3]?'· SENZA AVVISO':''}</em>${r[2]}</div></div></div>`})),
+{c:'Sanzioni',h:`<span class="cap-t">Avvisi e sanzioni</span><h2>Prima <em>avvisi</em>, poi allontani</h2>`+L([['Richiamo a voce','Cose piccole. Non conta come avviso.'],['Avviso scritto','In DM o ticket: regola, fatto, cosa succede se si ripete.'],['Timeout','Da 1 ora a 1 giorno se ripete dopo l\'avviso.'],['Espulsione','Al terzo episodio, o subito per regola 01, cheat o illegale.',1],['Ban definitivo','Solo con l\'ok di un Founder.',1]])},
+{c:'Riservatezza',h:`<div class="rossa"><span class="cap-t">La regola dello staff</span><div class="lucc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.3"/></svg></div><h2>Resta tra <em style="color:#fff">noi</em></h2><p class="lead">Quello che succede nello staff non si racconta al gruppo.</p><div class="blocchi"><div class="blk"><em>SE QUALCUNO SBAGLIA</em>Avvisi e sanzioni se ne parla solo tra admin e Founder. Gli altri membri non devono sapere nulla.</div><div class="blk fai"><em>SE PARTONO VOCI</em>Non confermi e non spieghi. Chiudi il discorso e, se serve, sposti in privato o in ticket.</div></div></div>`},
+{c:'Comportamento',h:`<span class="cap-t">Comportamento</span><h2>Dai l'<em>esempio</em></h2>`+L([['Niente avance, mai','La regola 01 vale doppio: chi ci prova perde il ruolo ed esce.',1],['Il ruolo non vince le discussioni','Se sei coinvolto tu, decide un altro admin.'],['Niente favoritismi','Amici e compagni seguono le regole di tutti.'],['Niente screenshot dello staff','E niente nomi di chi è stato avvisato.'],['Presenza','Sparisci per più di una settimana? Avvisa i Founder.'],['Tono','Fermo ma educato. Se ti scaldi, passa il caso a un altro admin.']])},
+{c:'Ticket',h:`<span class="cap-t">Ticket e candidature</span><h2>Ascolta, <em>poi</em> decidi</h2>`+L([['Ticket in 🎫 supporto','Rispondi entro 24 ore, ascolta entrambe le parti, chiudi spiegando la decisione.'],['Candidature','Profilo reale e voglia di giocare, non di rimorchiare.'],['Inviti','Uno per persona. Email sbagliata? «Cambia email / rinvia invito».'],['Privacy','I dati di chi si candida non escono mai dallo staff.']])},
+{c:'Fine',cover:1,h:`<div class="av"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""></div><h2>Sei <em>pronto</em></h2><p class="lead">Stessa regola per tutti, prima i fatti, sempre in privato. Il resto lo decidono i Founder.</p>`}];
+const box=document.getElementById('slides');
+box.innerHTML=S.map(s=>`<section class="slide${s.cover?' cover':''}">${s.h}</section>`).join('');
+const sl=[...box.children],bar=document.getElementById('barre');
+bar.innerHTML=S.map(()=>'<i><b></b></i>').join('');
+let k=0;
+function vai(n){n=Math.max(0,Math.min(S.length-1,n));sl.forEach((e,i)=>{e.classList.toggle('on',i===n);e.classList.toggle('via',i<n)});
+ [...bar.children].forEach((b,i)=>b.classList.toggle('si',i<=n));k=n;document.getElementById('capitolo').textContent=S[n].c+' · '+(n+1)+'/'+S.length;
+ document.getElementById('ind').disabled=n===0;const a=document.querySelector('#av span');a.textContent=n===0?'Inizia':n===S.length-1?'Ricomincia':'Avanti';
+ history.replaceState(null,'','#'+(n+1))}
+document.getElementById('av').onclick=()=>vai(k===S.length-1?0:k+1);
+document.getElementById('ind').onclick=()=>vai(k-1);
+document.getElementById('zdx').onclick=()=>vai(k+1);document.getElementById('zsx').onclick=()=>vai(k-1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')vai(k+1);if(e.key==='ArrowLeft')vai(k-1)});
+let x0=null;const tel=document.getElementById('tel');
+tel.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+tel.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)vai(k+(d<0?1:-1));x0=null},{passive:true});
+// indice per capitoli
+const caps=[];S.forEach((s,i)=>{if(!caps.find(c=>c.c===s.c))caps.push({c:s.c,i,n:S.filter(x=>x.c===s.c).length})});
+const DESC={Inizio:'Copertina',Compiti:'Cosa deve fare un admin',Regole:'Le 10 regole, una per slide',Sanzioni:'Prima avvisi, poi allontani',Riservatezza:'Resta tra admin e Founder',Comportamento:"Dai l'esempio",Ticket:'Ticket e candidature',Fine:'Ricapitolando'};
+document.getElementById('capList').innerHTML=caps.map((c,j)=>`<button class="cap" data-i="${c.i}"><i>${j+1}</i><span><b>${c.c}</b><small>${DESC[c.c]}${c.n>1?' · '+c.n+' slide':''}</small></span></button>`).join('');
+const ind=document.getElementById('indice');
+document.getElementById('apriInd').onclick=()=>ind.classList.add('on');document.getElementById('chiudiInd').onclick=()=>ind.classList.remove('on');
+document.getElementById('capList').onclick=e=>{const b=e.target.closest('.cap');if(b){vai(+b.dataset.i);ind.classList.remove('on')}};
+vai(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
 </script>
 </body>
 </html>
