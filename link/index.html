@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Link AUN</title>
+<meta name="theme-color" content="#050309">
+<link rel="icon" href="../assets/icon192.png">
+<link rel="apple-touch-icon" href="../assets/icon180.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050309;--viola:#8B3DFF;--elettrico:#A866FF;--lilla:#DCC6FF;--marmo:#EEEAF4;--fumo:#8A829C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--marmo);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-align:center}
+body{overflow-x:hidden}
+a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--lilla);outline-offset:4px}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:min(78svh,760px);padding:0 20px 90px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.hero .fondo{position:absolute;left:50%;top:-12%;height:115%;width:auto;max-width:none;transform:translateX(-50%);opacity:.55;mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);animation:entra .6s ease-out both}
+@keyframes entra{from{opacity:0}}
+h1{position:relative;font:400 clamp(64px,13vw,170px)/.82 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;transform:skewX(-8deg)}
+h1 span{display:block}
+.barra{position:relative;width:min(300px,64vw);height:9px;margin:22px auto 0;background:var(--viola);transform:skewX(-30deg);box-shadow:0 0 30px var(--viola)}
+.hero p{position:relative;max-width:34ch;margin-top:20px;color:#D3CBE2}
+.scheggia{position:absolute;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));will-change:transform;transform:perspective(700px) translate3d(calc(var(--mx,0)*var(--z,1)*28px),calc(var(--my,0)*var(--z,1)*22px),0) rotate(var(--r,0deg));animation:fluttua var(--d,7s) ease-in-out infinite alternate}
+@keyframes fluttua{0%{transform:perspective(700px) translate3d(calc(var(--mx,0)*var(--z,1)*28px),calc(var(--my,0)*var(--z,1)*22px - 10px),0) rotate(var(--r,0deg)) rotateX(-14deg) rotateY(10deg)}100%{transform:perspective(700px) translate3d(calc(var(--mx,0)*var(--z,1)*28px),calc(var(--my,0)*var(--z,1)*22px + 14px),0) rotate(calc(var(--r,0deg) + 7deg)) rotateX(16deg) rotateY(-12deg)}}
+.s1{width:clamp(110px,18vw,250px);left:-3%;top:16%;--r:-14deg;--d:7s;--z:1.4}
+.s2{width:clamp(80px,12vw,180px);right:-2%;top:34%;--r:18deg;--d:8.5s;--z:1}
+section{position:relative;max-width:1000px;margin:0 auto;padding:110px 20px 0}
+h2{font:400 clamp(46px,8vw,92px)/.88 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;transform:skewX(-8deg)}
+.ombra{position:absolute;left:50%;top:96px;transform:translateX(-50%);font:400 clamp(100px,20vw,240px)/.8 Anton,Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(168,102,255,.2);white-space:nowrap;pointer-events:none;z-index:-1}
+.sub{max-width:46ch;margin:18px auto 0;color:var(--fumo)}
+.lama{height:80px;margin-top:100px;background:linear-gradient(90deg,transparent,rgba(139,61,255,.5),transparent);clip-path:polygon(0 70%,100% 0,100% 30%,0 100%);opacity:.7}
+footer{padding:110px 20px 70px}
+footer p{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+footer small{display:block;margin-top:8px;color:var(--fumo)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.link{position:relative;padding:44px 0;border-bottom:1px solid rgba(220,198,255,.12)}
+.link:first-child{padding-top:10px}
+.link h3{font:400 clamp(38px,6vw,58px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;transform:skewX(-8deg)}
+.link p{max-width:40ch;margin:12px auto 0;color:var(--fumo)}
+.url{display:inline-block;margin:18px auto 0;max-width:100%;padding:8px 14px;font:500 14px/1.4 ui-monospace,Consolas,monospace;color:var(--lilla);background:rgba(139,61,255,.12);overflow-wrap:anywhere;user-select:all}
+.azioni{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 32px;border:0;cursor:pointer;text-decoration:none;font:400 21px/1 Anton,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--viola);clip-path:polygon(10% 0,100% 0,90% 100%,0 100%);transition:background .2s,transform .15s}
+.btn:hover{background:var(--elettrico)}.btn:active{transform:scale(.97)}
+.btn.vuoto{background:none;box-shadow:inset 0 0 0 1px rgba(220,198,255,.4);clip-path:none;transform:skewX(-14deg)}
+.btn.vuoto span{transform:skewX(14deg)}.btn.vuoto:hover{background:rgba(139,61,255,.25)}
+.btn.fatto{background:#2BB673}
+.btn svg{width:18px;height:18px}
+.staff{display:inline-block;margin-bottom:14px;padding:4px 12px;font:700 12px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--lilla);transform:skewX(-14deg)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="fondo" src="../grafiche/anteprime/hero.jpg" alt="">
+  <img class="scheggia s1" src="../grafiche/deco/scheggia1.webp" alt="">
+  <img class="scheggia s2" src="../grafiche/deco/scheggia2.webp" alt="">
+  <h1><span>Link</span><span>AUN</span></h1>
+  <div class="barra"></div>
+  <p>Tocca «Copia link» e incollalo dove vuoi: WhatsApp, Instagram, Discord.</p>
+</header>
+<main><section id="lista"></section></main>
+<footer><p>AUN</p><small>La tribe</small></footer>
+<script>
+const BASE='https://auntribee-collab.github.io/';
+const LINK=[
+ {t:'Candidatura',d:'Per chi vuole entrare in AUN: compila il modulo e aspetta la risposta dello staff.',u:BASE+'candidatura/'},
+ {t:'Grafiche',d:'Foto profilo, post, banner per le live, logo e video della tribe in alta risoluzione.',u:BASE+'grafiche/'},
+ {t:'Guida admin',d:'Come si comporta lo staff e come si applicano le regole.',u:BASE+'guida-admin/',staff:1}
+];
+const CP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>';
+document.getElementById('lista').innerHTML=LINK.map((l,i)=>`<div class="link">${l.staff?'<span class="staff">Solo staff</span>':''}<h3>${l.t}</h3><p>${l.d}</p><span class="url">${l.u}</span>
+<div class="azioni"><button class="btn" data-i="${i}">${CP}<span>Copia link</span></button><a class="btn vuoto" href="${l.u}" target="_blank" rel="noopener"><span>Apri</span></a></div></div>`).join('');
+async function copia(testo){try{await navigator.clipboard.writeText(testo);return true}catch(e){const t=document.createElement('textarea');t.value=testo;t.style.position='fixed';t.style.opacity=0;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}}
+document.getElementById('lista').addEventListener('click',async e=>{const b=e.target.closest('button[data-i]');if(!b)return;const s=b.querySelector('span');
+ if(await copia(LINK[b.dataset.i].u)){b.classList.add('fatto');s.textContent='Copiato';setTimeout(()=>{b.classList.remove('fatto');s.textContent='Copia link'},1800)}else{s.textContent='Tieni premuto sul link'}});
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=document.documentElement.style;
+addEventListener('pointermove',e=>{r.setProperty('--mx',(e.clientX/innerWidth-.5)*2);r.setProperty('--my',(e.clientY/innerHeight-.5)*2)},{passive:true});})();
+
+</script>
+</body>
+</html>
