@@ -47,7 +47,13 @@ h2{font:400 clamp(38px,6.4vw,72px)/.92 Anton,Impact,sans-serif;text-transform:up
 @keyframes spin{to{transform:rotate(360deg)}}
 .ring img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #120F1A;box-shadow:0 18px 50px rgba(139,61,255,.35)}
 .m h3{position:relative;font:400 clamp(20px,2.2vw,26px)/1 Anton,Impact,sans-serif;letter-spacing:.05em;margin:18px 0 4px}
-.m small{position:relative;display:block;color:var(--dim);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+.m small{position:relative;display:block;color:var(--dim);font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;margin:0 0 12px;border-radius:30px;background:rgba(255,255,255,.04);border:1px solid var(--rule2)}
+.seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:30px;background:rgba(139,61,255,.32);border:1px solid rgba(181,123,255,.55);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.seg.r::before{transform:translateX(100%)}
+.seg button{position:relative;font:700 11px Inter;letter-spacing:.02em;white-space:nowrap;color:var(--mut);background:none;border:0;padding:7px 4px;cursor:pointer;transition:color .2s}
+.seg button.on{color:#fff}
+.ring img{transition:opacity .25s}
 .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;height:46px;border-radius:40px;font-weight:700;font-size:14px;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,#9A55FF,#6B1FE6);box-shadow:0 10px 30px rgba(139,61,255,.35),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;transition:transform .2s,box-shadow .2s}
 .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 14px 40px rgba(139,61,255,.5),inset 0 1px 0 rgba(255,255,255,.25)}
@@ -108,7 +114,7 @@ footer span{color:var(--dim);font-size:11px;letter-spacing:.34em;text-transform:
 </header>
 <main class="wrap">
   <section id="membri">
-    <div class="sh rv"><div><span class="num">01 — MEMBRI</span><h2>Foto profilo</h2></div><p>Trova il tuo nome e scarica la tua foto profilo con il logo AUN.</p></div>
+    <div class="sh rv"><div><span class="num">01 — MEMBRI</span><h2>Foto profilo</h2></div><p>Trova il tuo nome, scegli <b style="color:var(--fg)">con logo</b> o <b style="color:var(--fg)">senza</b> e scarica la tua foto profilo.</p></div>
     <div class="mem" id="mem"></div>
     <p class="hint">Su iPhone: se si apre l'immagine, tienila premuta e scegli <b>Salva nelle foto</b>.</p>
   </section>
@@ -151,9 +157,14 @@ const DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const MEMBRI = ['ROOS','HOHOEMI','IMJUSTGIRL','PIETROX36','STEKY','MATTE','LADY','POLES'];
 const POST = [['ROOS','png'],['HOHOEMI','png'],['IMJUSTGIRL','png'],['PIETROX36','png'],['STEKY','png'],['ARY','jpg']];
-document.getElementById('mem').innerHTML = MEMBRI.map((n, i) => `<div class="m rv" style="transition-delay:${(i % 4) * 70}ms"><div class="ring"><img loading="lazy" src="anteprime/AUN_${n}_LOGO.jpg" alt="${n}"></div><h3>${n}</h3><small>Membro AUN</small><a class="btn dl" href="file/AUN_${n}_LOGO.png" download>Scarica</a></div>`).join('');
+document.getElementById('mem').innerHTML = MEMBRI.map((n, i) => `<div class="m rv" style="transition-delay:${(i % 4) * 70}ms"><div class="ring"><img loading="lazy" src="anteprime/AUN_${n}_LOGO.jpg" alt="${n}"></div><h3>${n}</h3><small>Membro AUN</small><div class="seg" data-n="${n}"><button class="on" data-v="_LOGO">Con logo</button><button data-v="">Senza logo</button></div><a class="btn dl" href="file/AUN_${n}_LOGO.png" download>Scarica</a></div>`).join('');
 document.getElementById('rail').innerHTML = POST.map(([n, e]) => `<div class="post"><div class="ph" style="background-image:url(anteprime/AUN_membro_${n}.jpg)"></div><div class="meta"><div class="t"><b>${n}</b><span>${e.toUpperCase()} · 2160×2700</span></div><div class="row"><a class="btn dl" href="file/AUN_membro_${n}.${e}" download>Scarica</a><a class="ghost" href="file/AUN_membro_${n}.${e}" target="_blank" rel="noopener" aria-label="Apri">${EYE}</a></div></div></div>`).join('');
 document.querySelectorAll('.btn.dl').forEach((b) => b.insertAdjacentHTML('afterbegin', DL));
+document.querySelectorAll('.seg').forEach((sg) => sg.querySelectorAll('button').forEach((b, k) => b.onclick = () => {
+  const card = sg.closest('.m'), n = sg.dataset.n, v = b.dataset.v, img = card.querySelector('img');
+  sg.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); sg.classList.toggle('r', k === 1);
+  img.style.opacity = 0; setTimeout(() => { img.src = `anteprime/AUN_${n}${v}.jpg`; img.onload = () => img.style.opacity = 1; }, 180);
+  card.querySelector('.btn').href = `file/AUN_${n}${v}.png`; }));
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach((el) => io.observe(el));
 </script>
