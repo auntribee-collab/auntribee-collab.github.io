@@ -12,24 +12,24 @@
 <style>
 :root{--ink:#07030f;--viola:#8B3DFF;--elettrico:#A866FF;--lilla:#DCC6FF;--fumo:#A59CB8;--rosso:#ff4d79}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--ink);color:#fff;font:500 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
+html,body{height:100%;min-height:100dvh;background:var(--ink);color:#fff;font:500 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow:hidden}
 .bg{position:fixed;inset:-20%;background:radial-gradient(40% 35% at 20% 15%,#6a22ff,transparent 70%),radial-gradient(35% 30% at 85% 30%,#b04dff,transparent 70%),radial-gradient(45% 40% at 50% 95%,#4b16c9,transparent 70%),var(--ink);filter:blur(40px);animation:gira 18s ease-in-out infinite alternate}
 @keyframes gira{to{transform:translate3d(4%,-3%,0) rotate(8deg) scale(1.08)}}
-.app{position:fixed;inset:0;display:grid;place-items:center}
-.tel{position:relative;width:100%;height:100%;max-width:440px;overflow:hidden;background:rgba(7,3,15,.55);touch-action:pan-y}
-@media (min-width:600px){.tel{height:min(92svh,880px);border-radius:34px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 10px rgba(255,255,255,.03)}}
+.app{position:fixed;inset:0;height:100dvh;display:grid;place-items:center}
+.tel{position:relative;width:100%;height:100%;max-width:440px;overflow:hidden;background:transparent;touch-action:pan-y}
+@media (min-width:600px){.tel{background:rgba(7,3,15,.55);height:min(92svh,880px);border-radius:34px;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 10px rgba(255,255,255,.03)}}
 /* barre in alto */
-.barre{position:absolute;z-index:5;left:14px;right:14px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px}
+.barre{position:absolute;z-index:5;left:20px;right:20px;top:max(12px,env(safe-area-inset-top));display:flex;gap:4px}
 .barre i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
 .barre i b{display:block;height:100%;width:0;background:#fff;transition:width .35s}
 .barre i.si b{width:100%}
-.su{position:absolute;z-index:5;left:14px;right:14px;top:calc(max(12px,env(safe-area-inset-top)) + 14px);display:flex;align-items:center;gap:10px}
+.su{position:absolute;z-index:5;left:20px;right:20px;top:calc(max(12px,env(safe-area-inset-top)) + 14px);display:flex;align-items:center;gap:10px}
 .su img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--viola)}
 .su .cap{flex:1;min-width:0}
 .su .cap b{display:block;font-size:14px}.su .cap small{display:block;font-size:12px;color:var(--fumo)}
 .btn-ind{height:34px;padding:0 14px;border-radius:99px;border:0;font:700 13px Inter;color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
 /* slide */
-.slide{position:absolute;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 74px) 24px 110px;display:flex;flex-direction:column;justify-content:center;opacity:0;pointer-events:none;transform:translateX(30px) scale(.98);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.slide{position:absolute;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 74px) 20px calc(max(20px,env(safe-area-inset-bottom)) + 100px);display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;scrollbar-width:none;opacity:0;pointer-events:none;transform:translateX(30px) scale(.98);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .slide.on{opacity:1;pointer-events:auto;transform:none}
 .slide.via{transform:translateX(-30px) scale(.98)}
 .cap-t{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;font:800 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--lilla);background:rgba(139,61,255,.2);box-shadow:inset 0 0 0 1px rgba(168,102,255,.4)}
@@ -56,15 +56,17 @@ html,body{height:100%;background:var(--ink);color:#fff;font:500 16px/1.5 Inter,s
 .cover .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .cover h2{font-size:clamp(58px,17vw,84px)}
 .cover .cap-t{align-self:center;margin-top:20px}
-.tocca{position:absolute;left:0;right:0;bottom:calc(max(26px,env(safe-area-inset-bottom)) + 40px);display:flex;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--fumo);animation:pulsa 1.8s ease-in-out infinite}
+.tocca{margin-top:22px;display:flex;justify-content:center;gap:8px;font-size:13px;font-weight:700;color:var(--fumo);animation:pulsa 1.8s ease-in-out infinite}
 @keyframes pulsa{50%{opacity:.4}}
 /* navigazione */
-.zona{position:absolute;z-index:3;top:80px;bottom:90px;width:35%}.zona.sx{left:0}.zona.dx{right:0;width:65%}
-.giu{position:absolute;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
-.giu button{flex:1;height:50px;border-radius:16px;border:0;cursor:pointer;font:700 15px Inter;color:#fff;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;gap:8px}
-.giu button.avanti{flex:2;background:linear-gradient(145deg,var(--elettrico),var(--viola));box-shadow:0 10px 26px rgba(139,61,255,.45)}
-.giu button:disabled{opacity:.35}
-.giu svg{width:18px;height:18px}
+.zona{position:absolute;z-index:3;top:80px;bottom:110px;width:35%}.zona.sx{left:0}.zona.dx{right:0;width:65%}
+.giu{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:28px 20px max(20px,env(safe-area-inset-bottom));display:flex;gap:12px;background:linear-gradient(180deg,transparent,rgba(7,3,15,.85) 45%)}
+.giu button{height:56px;border-radius:18px;border:0;cursor:pointer;font:700 16px Inter;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,opacity .2s,width .25s}
+.giu button:active{transform:scale(.97)}
+.giu .dietro{flex:none;width:56px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.giu .dietro[hidden]{display:none}
+.giu .avanti{flex:1;background:linear-gradient(145deg,var(--elettrico),var(--viola));box-shadow:0 10px 26px rgba(139,61,255,.45)}
+.giu svg{width:20px;height:20px}
 /* indice */
 .ind{position:absolute;z-index:8;inset:0;padding:calc(max(12px,env(safe-area-inset-top)) + 20px) 18px 20px;background:rgba(7,3,15,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);opacity:0;pointer-events:none;transition:opacity .25s;overflow:auto}
 .ind.on{opacity:1;pointer-events:auto}
@@ -84,7 +86,7 @@ html,body{height:100%;background:var(--ink);color:#fff;font:500 16px/1.5 Inter,s
   <div class="su"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""><div class="cap"><b>AUN · Guida admin</b><small id="capitolo">Inizio</small></div><button class="btn-ind" id="apriInd">Indice</button></div>
   <div id="slides"></div>
   <div class="zona sx" id="zsx"></div><div class="zona dx" id="zdx"></div>
-  <div class="giu"><button id="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>Indietro</button><button class="avanti" id="av"><span>Inizia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  <div class="giu"><button class="dietro" id="ind" aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button><button class="avanti" id="av"><span>Inizia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
   <div class="ind" id="indice"><button class="chiudi" id="chiudiInd" aria-label="Chiudi">✕</button><h3>Indice</h3><div id="capList"></div></div>
 </div></div>
 <script>
@@ -100,7 +102,7 @@ const REG=[['Non siamo Tinder','Avance, battutine, commenti su ragazze o ragazzi
 ['Contenuti adatti a tutti','Contenuti espliciti, violenti o illegali.','Messaggio cancellato subito. Grave o illegale: espulsione e segnalazione a Discord.'],
 ['Lo staff decide','Chi contesta in pubblico una decisione.','Rimandi al 🎫 supporto. Non si discute in chat generale.']];
 const S=[
-{c:'Inizio',cover:1,h:`<div class="av"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""></div><span class="cap-t">Solo staff</span><h2>Guida<br><em>admin</em></h2><p class="lead">Cosa fai, come applichi le regole e come ti comporti. Due minuti, una slide alla volta.</p><div class="tocca">Tocca a destra per andare avanti →</div>`},
+{c:'Inizio',cover:1,h:`<div class="av"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt=""></div><span class="cap-t">Solo staff</span><h2>Guida<br><em>admin</em></h2><p class="lead">Cosa fai, come applichi le regole e come ti comporti. Due minuti, una slide alla volta.</p><div class="tocca">Tocca a destra o scorri per andare avanti</div>`},
 {c:'Compiti',h:`<span class="cap-t">I tuoi compiti · 1/2</span><h2>Cosa <em>fai</em></h2>`+L([['Esserci ogni giorno','Almeno un passaggio al giorno: chat, vocali, ticket.'],['Accogliere i nuovi','Saluta chi entra in 💬 generale e mostragli regole e stanze.'],['Controllare chat e vocali','Fermi subito drama, spam e comportamenti fuori regola.'],['Rispondere ai ticket','Entro 24 ore, anche solo per dire che ci stai lavorando.'],['Valutare le candidature',"Dall'app staff. Nel dubbio chiedi a un altro admin."]])},
 {c:'Compiti',h:`<span class="cap-t">I tuoi compiti · 2/2</span><h2>Cosa <em>fai</em></h2>`+L([['Segnare ogni sanzione','Solo nella chat ⚙️ STAFF: nome, data, regola, prova.'],['Guidare i Mod','Rispondi alle loro segnalazioni e decidi quello che spetta a te.'],['Avvisare i Founder','Regola 01, cheat, contenuti illegali, ogni ban definitivo.'],['Tenere viva la tribe','Gioca, entra in vocale, proponi partite e tornei.'],['Leggere la chat staff','Resta aggiornato su decisioni e avvisi già dati.']])},
 ...REG.map((r,i)=>({c:'Regole',h:`<div class="${r[3]?'rossa':''}"><span class="cap-t">Regola</span><div class="num" style="margin-top:14px">${String(i+1).padStart(2,'0')}</div><h2>${r[0]}</h2><div class="blocchi"><div class="blk"><em>COSA GUARDI</em>${r[1]}</div><div class="blk fai"><em>COSA FAI ${r[3]?'· SENZA AVVISO':''}</em>${r[2]}</div></div></div>`})),
@@ -116,7 +118,7 @@ bar.innerHTML=S.map(()=>'<i><b></b></i>').join('');
 let k=0;
 function vai(n){n=Math.max(0,Math.min(S.length-1,n));sl.forEach((e,i)=>{e.classList.toggle('on',i===n);e.classList.toggle('via',i<n)});
  [...bar.children].forEach((b,i)=>b.classList.toggle('si',i<=n));k=n;document.getElementById('capitolo').textContent=S[n].c+' · '+(n+1)+'/'+S.length;
- document.getElementById('ind').disabled=n===0;const a=document.querySelector('#av span');a.textContent=n===0?'Inizia':n===S.length-1?'Ricomincia':'Avanti';
+ document.getElementById('ind').hidden=n===0;const a=document.querySelector('#av span');a.textContent=n===0?'Inizia':n===S.length-1?'Ricomincia':'Avanti';
  history.replaceState(null,'','#'+(n+1))}
 document.getElementById('av').onclick=()=>vai(k===S.length-1?0:k+1);
 document.getElementById('ind').onclick=()=>vai(k-1);
