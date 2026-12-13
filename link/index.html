@@ -28,26 +28,29 @@ main{width:100%;max-width:470px;padding:max(48px,env(safe-area-inset-top)) 20px 
 .avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 h1{margin-top:18px;font:400 48px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#fff;animation:su .6s .05s ease-out both}
 .tag{margin-top:6px;font-size:14px;color:var(--lilla);font-weight:600;animation:su .6s .1s ease-out both}
-.bio{margin-top:12px;max-width:30ch;font-size:15px;color:var(--fumo);animation:su .6s .15s ease-out both}
+.bio{margin-top:12px;max-width:36ch;text-wrap:balance;font-size:15px;color:var(--fumo);animation:su .6s .15s ease-out both}
 .lista{width:100%;margin-top:30px;display:flex;flex-direction:column;gap:14px}
-.card{position:relative;display:flex;align-items:center;gap:14px;width:100%;padding:14px 14px 14px 14px;border-radius:22px;text-align:left;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.14);
+.card{display:flex;flex-direction:column;gap:14px;width:100%;padding:16px;border-radius:24px;text-align:left;color:#fff;border:1px solid rgba(255,255,255,.14);
  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
- box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .18s,border-color .2s,background .2s;animation:su .6s ease-out both;font:inherit}
-.card:hover{transform:translateY(-2px);border-color:rgba(168,102,255,.7)}
-.card:active{transform:scale(.98)}
+ box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:border-color .2s;animation:su .6s ease-out both}
+.card:hover{border-color:rgba(168,102,255,.6)}
+.testa{display:flex;align-items:center;gap:14px}
 .ico{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(145deg,var(--elettrico),#5a1fd1);box-shadow:0 8px 20px rgba(139,61,255,.45)}
 .ico svg{width:26px;height:26px}
 .txt{flex:1;min-width:0}
-.txt b{display:block;font:400 22px/1.05 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
-.txt small{display:block;margin-top:4px;font-size:13px;color:var(--fumo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.copia{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);transition:background .2s}
-.copia svg{width:20px;height:20px}
-.card.ok .copia{background:#22c27a}
+.txt b{display:flex;align-items:center;gap:8px;font:400 23px/1.05 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.txt small{display:block;margin-top:5px;font-size:13.5px;color:var(--fumo)}
 .card.staff .ico{background:linear-gradient(145deg,#fff,#c7b0ff);color:#3b1290}
-.pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;font:800 10px/1.5 Inter;letter-spacing:.08em;vertical-align:4px;color:#2a0d63;background:var(--lilla)}
-.apri{margin-top:6px;font-size:12px;font-weight:700;color:var(--lilla);text-decoration:none;opacity:.85}
-.apri:hover{text-decoration:underline}
-.riga{display:flex;flex-direction:column;align-items:center}
+.pill{padding:2px 8px;border-radius:99px;font:800 10px/1.5 Inter;letter-spacing:.08em;color:#2a0d63;background:var(--lilla)}
+.tasti{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tasto{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:0;cursor:pointer;text-decoration:none;font:700 15px Inter;transition:transform .15s,background .2s,box-shadow .2s}
+.tasto:active{transform:scale(.97)}
+.tasto svg{width:18px;height:18px}
+.apri{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.apri:hover{background:rgba(255,255,255,.14)}
+.copia{color:#fff;background:linear-gradient(145deg,var(--elettrico),var(--viola));box-shadow:0 8px 20px rgba(139,61,255,.4)}
+.copia:hover{box-shadow:0 10px 26px rgba(139,61,255,.6)}
+.copia.ok{background:#22c27a;box-shadow:0 8px 20px rgba(34,194,122,.4)}
 .tutti{margin-top:26px;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:99px;border:0;cursor:pointer;font:800 15px Inter;color:#14062e;background:#fff;box-shadow:0 12px 34px rgba(139,61,255,.45);transition:transform .15s}
 .tutti:active{transform:scale(.97)}
 .tutti svg{width:18px;height:18px}
@@ -65,7 +68,7 @@ footer img{width:34px;opacity:.9}
   <div class="avatar"><img src="../grafiche/anteprime/AUN_foto_profilo_2160.jpg" alt="AUN"></div>
   <h1>AUN</h1>
   <div class="tag">La tribe · su candidatura</div>
-  <p class="bio">Tocca un link per copiarlo e mandalo a chi vuoi.</p>
+  <p class="bio">Apri un link o copialo per mandarlo a chi vuoi.</p>
   <div class="lista" id="lista"></div>
   <button class="tutti" id="tutti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Copia tutti i link pubblici</button>
   <footer><img src="../assets/logo.png" alt=""><span>AUN · 2026</span></footer>
@@ -83,13 +86,14 @@ const L=[
  {t:'Guida admin',d:'Solo per lo staff',u:B+'guida-admin/',i:'guida',staff:1}];
 const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const CP=S('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>'),OK=S('<path d="m5 12 5 5 9-10"/>');
-document.getElementById('lista').innerHTML=L.map((l,n)=>`<div class="riga"><button class="card${l.staff?' staff':''}" data-n="${n}" style="animation-delay:${.2+n*.07}s">
-<span class="ico">${S(I[l.i])}</span><span class="txt"><b>${l.t}${l.staff?'<span class="pill">STAFF</span>':''}</b><small>${l.d}</small></span><span class="copia">${CP}</span></button>
-<a class="apri" href="${l.u}" target="_blank" rel="noopener">Apri ${l.t.toLowerCase()} ↗</a></div>`).join('');
+const AP=S('<path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>');
+document.getElementById('lista').innerHTML=L.map((l,n)=>`<div class="card${l.staff?' staff':''}" style="animation-delay:${.2+n*.07}s">
+<div class="testa"><span class="ico">${S(I[l.i])}</span><span class="txt"><b>${l.t}${l.staff?'<span class="pill">STAFF</span>':''}</b><small>${l.d}</small></span></div>
+<div class="tasti"><a class="tasto apri" href="${l.u}" target="_blank" rel="noopener">${AP}Apri</a><button class="tasto copia" data-n="${n}">${CP}<span>Copia</span></button></div></div>`).join('');
 async function copia(t){try{await navigator.clipboard.writeText(t);return 1}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const r=document.execCommand('copy');a.remove();return r}}
 let tm;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1700)}
-document.getElementById('lista').addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c)return;const l=L[c.dataset.n];
- if(await copia(l.u)){const k=c.querySelector('.copia');c.classList.add('ok');k.innerHTML=OK;toast(l.t+' · link copiato');navigator.vibrate&&navigator.vibrate(15);setTimeout(()=>{c.classList.remove('ok');k.innerHTML=CP},1600)}});
+document.getElementById('lista').addEventListener('click',async e=>{const k=e.target.closest('.copia');if(!k)return;const l=L[k.dataset.n];
+ if(await copia(l.u)){k.classList.add('ok');k.innerHTML=OK+'<span>Copiato</span>';toast(l.t+' · link copiato');navigator.vibrate&&navigator.vibrate(15);setTimeout(()=>{k.classList.remove('ok');k.innerHTML=CP+'<span>Copia</span>'},1600)}});
 document.getElementById('tutti').addEventListener('click',async()=>{const t=L.filter(l=>!l.staff).map(l=>`${l.t}: ${l.u}`).join('\n');if(await copia(t))toast('Link copiati')});
 </script>
 </body>
