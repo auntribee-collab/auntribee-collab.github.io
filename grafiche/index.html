@@ -25,18 +25,13 @@ img{display:block;max-width:100%}
 .hero .fondo{position:absolute;left:50%;top:0;width:max(100%,100svh);max-width:none;transform:translateX(-50%);mask-image:linear-gradient(180deg,#000 50%,transparent 90%);-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 90%);animation:entra .6s ease-out both}
 @keyframes entra{from{opacity:0}to{opacity:1}}
 .eco{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:400 clamp(160px,42vw,560px)/.8 Anton,Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(220,198,255,.12);white-space:nowrap;pointer-events:none;user-select:none}
-.hero h1{position:relative;font:400 clamp(78px,18vw,240px)/.8 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;transform:skewX(-8deg);letter-spacing:-.01em;animation:slam .9s .45s cubic-bezier(.2,1.4,.3,1) both}
+.hero h1{position:relative;font:400 clamp(78px,18vw,240px)/.8 Anton,Impact,sans-serif;text-transform:uppercase;color:#fff;transform:skewX(-8deg);letter-spacing:-.01em}
 .hero h1 span{display:block;position:relative}
-.hero h1 span::before,.hero h1 span::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;animation:glitch .9s .65s steps(3) both}
-.hero h1 span::before{color:var(--viola);transform:translate(-7px,0);clip-path:inset(12% 0 52% 0)}
-.hero h1 span::after{color:var(--lilla);transform:translate(7px,0);clip-path:inset(56% 0 6% 0)}
-@keyframes slam{from{opacity:0;transform:skewX(-8deg) scale(1.6);filter:blur(8px)}60%{opacity:1;filter:none}to{transform:skewX(-8deg) scale(1)}}
-@keyframes glitch{0%{opacity:1;transform:translate(-10px,0)}50%{opacity:1;transform:translate(8px,0)}99%{opacity:1}100%{opacity:0}}
-.barra{position:relative;width:min(340px,70vw);height:10px;margin:22px auto 0;background:var(--viola);transform:skewX(-30deg);box-shadow:0 0 30px var(--viola);animation:taglio .5s 1.05s cubic-bezier(.2,.8,.2,1) both}
+.barra{position:relative;width:min(340px,70vw);height:10px;margin:22px auto 0;background:var(--viola);transform:skewX(-30deg);box-shadow:0 0 30px var(--viola)}
 @keyframes taglio{from{transform:skewX(-30deg) scaleX(0)}to{transform:skewX(-30deg) scaleX(1)}}
-.hero p{position:relative;max-width:32ch;margin-top:22px;color:#D3CBE2;animation:su .7s 1.2s both}
+.hero p{position:relative;max-width:32ch;margin-top:22px;color:#D3CBE2}
 @keyframes su{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.vai{position:relative;margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;animation:su .7s 1.3s both}
+.vai{position:relative;margin-top:30px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .vai a{text-decoration:none;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:11px 16px;color:#fff;border:1px solid rgba(220,198,255,.35);transform:skewX(-14deg);transition:background .2s,border-color .2s}
 .vai a span{display:block;transform:skewX(14deg)}
 .vai a:hover{background:var(--viola);border-color:var(--viola)}
@@ -107,6 +102,16 @@ footer img{width:60px;margin:0 auto 16px;filter:drop-shadow(0 0 24px rgba(139,61
 footer p{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
 footer small{display:block;margin-top:8px;color:var(--fumo)}
 
+
+/* apertura: lastra di marmo che si spacca */
+#lastra{position:fixed;inset:0;z-index:100;pointer-events:auto;cursor:pointer}
+#lastra .pz{position:absolute;inset:-1px;background:url(deco/marmo.webp) center/cover;will-change:transform,opacity}
+#lastra .pz::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--a),rgba(255,255,255,.18),rgba(40,10,80,.28))}
+#lastra svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lastra path{fill:none;stroke:#A866FF;stroke-width:2.2;filter:drop-shadow(0 0 6px #8B3DFF);stroke-dasharray:1;stroke-dashoffset:1;animation:crepa .38s .25s ease-out forwards}
+@keyframes crepa{to{stroke-dashoffset:0}}
+#lastra.via svg{opacity:0;transition:opacity .15s}
+#lastra.via{pointer-events:none}
 @media (max-width:600px){
   .hero{min-height:auto;padding-top:min(104vw,460px);padding-bottom:70px;clip-path:polygon(0 0,100% 0,100% 96%,0 100%)}
   .hero .fondo{width:116vw;top:-2vw}
@@ -200,6 +205,35 @@ document.querySelectorAll('.versione').forEach((g) => g.addEventListener('click'
   img.style.opacity = 0; img.onload = () => img.style.opacity = 1; img.src = `anteprime/AUN_${n}${v}.jpg`;
   m.querySelector('.scarica').href = `file/AUN_${n}${v}.png`;
 }));
+
+// apertura: la lastra di marmo si crepa e va in pezzi (una volta per visita)
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aun_lastra')) return;
+  sessionStorage.setItem('aun_lastra', '1');
+  const L = document.createElement('div'); L.id = 'lastra'; document.body.appendChild(L);
+  const W = innerWidth, H = innerHeight, cx = W * .5, cy = H * .42, R = Math.hypot(W, H);
+  const n = 11, inner = [], outer = [], rnd = (a, b) => a + Math.random() * (b - a);
+  for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2 + rnd(-.18, .18), r1 = rnd(.09, .2) * R;
+    inner.push([cx + Math.cos(t) * r1, cy + Math.sin(t) * r1]); outer.push([cx + Math.cos(t + rnd(-.08, .08)) * R, cy + Math.sin(t + rnd(-.08, .08)) * R]); }
+  const pct = (p) => `${(p[0] / W * 100).toFixed(2)}% ${(p[1] / H * 100).toFixed(2)}%`;
+  const pezzi = [];
+  const mid = inner.map((p, i) => [(p[0] + outer[i][0]) / 2 + rnd(-28, 28), (p[1] + outer[i][1]) / 2 + rnd(-28, 28)]);
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n;
+    pezzi.push([[cx, cy], inner[i], inner[j]]);
+    pezzi.push([inner[i], mid[i], outer[i], outer[j], mid[j], inner[j]]); }
+  let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+  for (const p of pezzi) svg += `<path pathLength="1" d="M${p.map((q) => q.join(' ')).join(' L')} Z"/>`;
+  L.innerHTML = pezzi.map((p, k) => `<div class="pz" style="clip-path:polygon(${p.map(pct).join(',')});--a:${rnd(0, 360) | 0}deg"></div>`).join('') + svg + '</svg>';
+  const via = () => {
+    if (L.classList.contains('via')) return; L.classList.add('via');
+    L.querySelectorAll('.pz').forEach((el, k) => { const p = pezzi[k], mx = p.reduce((a, q) => a + q[0], 0) / p.length, my = p.reduce((a, q) => a + q[1], 0) / p.length;
+      const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1, f = rnd(.9, 1.5) * R * .55;
+      el.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx / d * f}px, ${dy / d * f + H * .25}px) rotate(${rnd(-50, 50)}deg) scale(${rnd(.7, .95)})`, opacity: 0 }],
+        { duration: rnd(850, 1250), delay: d / R * 160, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' }); });
+    setTimeout(() => L.remove(), 1600);
+  };
+  L.addEventListener('click', via); setTimeout(via, 700);
+})();
 </script>
 </body>
 </html>
