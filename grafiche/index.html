@@ -153,12 +153,12 @@ footer p{color:var(--fumo);font-size:13px}
 <script>
 const ICONA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>';
 const MEMBRI = ['ROOS','HOHOEMI','IMJUSTGIRL','PIETROX36','STEKY','MATTE','LADY','POLES'];
-const POST = [['ROOS','png'],['HOHOEMI','png'],['IMJUSTGIRL','png'],['PIETROX36','png'],['STEKY','png'],['ARY','jpg']];
+const POST = ['ROOS','HOHOEMI','IMJUSTGIRL','PIETROX36','STEKY','MATTE','LADY','POLES','ARY'];
 document.getElementById('membri').innerHTML = MEMBRI.map((n) => `<div class="membro" data-n="${n}">
   <div class="foto"><img loading="lazy" src="anteprime/AUN_${n}_LOGO.jpg" alt="Foto profilo ${n}"></div><h3>${n}</h3>
   <div class="versione"><button aria-pressed="true" data-v="_LOGO">con logo</button><button aria-pressed="false" data-v="">senza logo</button></div><br>
   <a class="scarica" href="file/AUN_${n}_LOGO.png" download>Scarica</a></div>`).join('');
-document.getElementById('posts').innerHTML = POST.map(([n, e]) => `<figure><img loading="lazy" src="anteprime/AUN_membro_${n}.jpg" alt="Post ${n}"><figcaption><b>${n}</b><a class="scarica" href="file/AUN_membro_${n}.${e}" download>Scarica</a></figcaption></figure>`).join('');
+document.getElementById('posts').innerHTML = POST.map((n) => `<figure><img loading="lazy" src="anteprime/AUN_post_${n}.jpg" alt="Post ${n}"><figcaption><b>${n}</b><a class="scarica" href="file/AUN_post_${n}.jpg" download>Scarica</a></figcaption></figure>`).join('');
 document.querySelectorAll('.scarica').forEach((a) => a.insertAdjacentHTML('afterbegin', ICONA));
 document.querySelectorAll('.versione').forEach((g) => g.addEventListener('click', (ev) => {
   const b = ev.target.closest('button'); if (!b) return;
