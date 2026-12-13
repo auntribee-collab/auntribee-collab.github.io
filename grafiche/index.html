@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AUN · Grafiche</title>
+<meta name="theme-color" content="#0B0A0E">
+<link rel="icon" href="../assets/icon192.png">
+<link rel="apple-touch-icon" href="../assets/icon180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0A0E;--card:#131119;--fg:#EDEAF3;--mut:#8A8597;--dim:#57525F;--rule:rgba(237,234,243,.1);--rule2:rgba(237,234,243,.18);--vio:#8B3DFF;--lil:#C9A8FF;--pad:clamp(20px,5.5vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font:500 15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(139,61,255,.22),transparent 70%),radial-gradient(700px 400px at -10% 30%,rgba(139,61,255,.08),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+header{padding:clamp(36px,7vw,72px) 0 28px;display:flex;align-items:center;gap:22px}
+header img{width:clamp(64px,10vw,92px);height:auto;filter:drop-shadow(0 0 26px rgba(139,61,255,.55))}
+.lbl{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--lil);font-weight:600}
+h1{font:400 clamp(40px,8vw,76px)/.95 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin-top:6px}
+.sub{color:var(--mut);max-width:620px;margin:0 0 8px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,10,14,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);margin-top:26px}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:12px;padding-bottom:12px}
+nav a{flex:none;padding:8px 14px;border:1px solid var(--rule2);border-radius:30px;font-size:13px;font-weight:600;color:var(--mut);transition:.15s}
+nav a:hover{color:var(--fg);border-color:var(--vio)}
+section{padding:44px 0 6px}
+h2{font:400 clamp(26px,4vw,36px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;display:flex;align-items:baseline;gap:14px}
+h2 small{font:600 11px Inter;letter-spacing:.28em;color:var(--dim)}
+.desc{color:var(--mut);margin:8px 0 20px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.c:hover{border-color:rgba(139,61,255,.55);transform:translateY(-2px)}
+.th{position:relative;aspect-ratio:16/10;background:#0E0D12 center/contain no-repeat;border-bottom:1px solid var(--rule)}
+.th.tall{aspect-ratio:4/5}
+.th .tag{position:absolute;left:10px;top:10px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:rgba(11,10,14,.82);border:1px solid var(--rule2)}
+.th .tag.top{background:var(--vio);border-color:var(--vio)}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.bd b{font-weight:700;font-size:15px}
+.bd span{color:var(--mut);font-size:13px}
+.bt{margin-top:auto;padding-top:12px;display:flex;gap:8px}
+.dl{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:30px;background:var(--vio);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em;transition:filter .15s}
+.dl:hover{filter:brightness(1.15)}
+.dl svg{width:16px;height:16px}
+.pv{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--rule2);display:grid;place-items:center}
+.pv svg{width:15px;height:15px}
+.obs{margin-top:20px;border:1px solid var(--rule2);border-left:3px solid var(--vio);border-radius:12px;padding:18px 20px;background:rgba(139,61,255,.06)}
+.obs b{display:block;margin-bottom:6px}
+.obs ol{padding-left:20px;color:var(--mut)}
+.obs li{margin:3px 0}
+.obs li strong{color:var(--fg)}
+footer{padding:60px 0 50px;color:var(--dim);font-size:12px;letter-spacing:.24em;text-transform:uppercase;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="../assets/logo.png" alt="AUN">
+    <div><span class="lbl">Gaming · Creativity · Tribe</span><h1>Grafiche AUN</h1></div>
+  </header>
+  <p class="sub">Tutte le grafiche ufficiali della tribe, in qualità originale. Tocca <b style="color:var(--fg)">Scarica</b> e il file arriva identico a come è stato creato.</p>
+</div>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<footer>AUN · Gaming · Creativity · Tribe</footer>
+<script>
+const MB = (n) => n.toFixed(n < 10 ? 1 : 0).replace('.', ',') + ' MB';
+const S = [
+  { id: 'live', t: 'Per le live', k: 'OBS · Streamlabs', d: 'Banner e schermate da mettere in live. I file WebM hanno lo sfondo già trasparente.', obs: true, g: [
+    ['AUN_Awakening_OBS_1920x1080_alpha.webm', 'Banner live · Awakening', 'WebM trasparente · 1920×1080', 19.4, 'Consigliato'],
+    ['AUN_Awakening_2560x1440_alpha.webm', 'Banner live · Awakening 2K', 'WebM trasparente · 2560×1440', 38.6, '2K'],
+    ['AUN_Awakening_720p_anteprima.mp4', 'Awakening · anteprima', 'MP4 su fondo nero · solo da guardare', 1.0, 'Anteprima'],
+    ['AUN_Starting_Soon_60fps.webm', 'Starting Soon', 'WebM · 60 fps', 7.8],
+    ['AUN_Starting_Soon_60fps.mp4', 'Starting Soon', 'MP4 · 60 fps', 20.4],
+    ['AUN_Starting_Soon_OBS.zip', 'Starting Soon per OBS', 'Pacchetto pronto (fonte Browser)', 5.0, 'ZIP', 'AUN_Starting_Soon_60fps'] ] },
+  { id: 'logo', t: 'Logo', k: 'Ufficiale', d: 'Il logo AUN originale. Non modificarlo, non cambiarne i colori.', g: [
+    ['AUN_LOGO_UFFICIALE_trasparente.png', 'Logo ufficiale', 'PNG trasparente', 1.1],
+    ['AUN_LOGO_UFFICIALE_sfondo_2400.png', 'Logo con sfondo', 'PNG · 2400 px', 4.0],
+    ['AUN_logo3D_viola_trasparente.png', 'Logo 3D viola', 'PNG trasparente', 2.9] ] },
+  { id: 'profilo', t: 'Foto profilo', k: 'Discord · Social', d: 'La foto profilo della tribe per Discord, TikTok, Instagram e Twitch.', g: [
+    ['AUN_foto_profilo_2048.png', 'Foto profilo', 'PNG · 2048×2048', 1.6],
+    ['AUN_foto_profilo_discord_512.png', 'Foto profilo Discord', 'PNG · 512×512', 0.2] ] },
+  { id: 'sfondi', t: 'Sfondi', k: '2048 px', d: 'Sfondi per desktop, telefono e grafiche, con e senza logo.', g: [
+    ['AUN_sfondo1_2048.png', 'Sfondo 1', 'PNG · 2048 px', 5.4], ['AUN_sfondo1_logo_2048.png', 'Sfondo 1 con logo', 'PNG · 2048 px', 5.3],
+    ['AUN_sfondo2_2048.png', 'Sfondo 2', 'PNG · 2048 px', 5.5], ['AUN_sfondo2_logo_2048.png', 'Sfondo 2 con logo', 'PNG · 2048 px', 5.4],
+    ['AUN_sfondo3_2048.png', 'Sfondo 3', 'PNG · 2048 px', 4.2], ['AUN_sfondo3_logo_2048.png', 'Sfondo 3 con logo', 'PNG · 2048 px', 4.2] ] },
+  { id: 'social', t: 'Social', k: 'Post · Storie · Video', d: 'Grafiche pronte per post, storie e video della tribe.', g: [
+    ['AUN_banner_twitter_discord_1500x500.png', 'Banner X / Discord', 'PNG · 1500×500', 1.0],
+    ['AUN_WELCOME_1920x1080.png', 'Welcome', 'PNG · 1920×1080', 3.1],
+    ['AUN_GAMEDAY_1080x1350.png', 'Gameday', 'PNG · 1080×1350', 2.1, null, null, 1],
+    ['AUN_WINNERS_1080x1350.png', 'Winners', 'PNG · 1080×1350', 2.2, null, null, 1],
+    ['AUN_pattern_kintsugi_1080.png', 'Pattern kintsugi', 'PNG · 1080 px', 1.5],
+    ['AUN_story_candidature.png', 'Storia · Candidature', 'PNG · 9:16', 6.0, null, null, 1],
+    ['AUN_story_live.png', 'Storia · Live', 'PNG · 9:16', 6.8, null, null, 1],
+    ['AUN_story_nata.png', 'Storia · È nata AUN', 'PNG · 9:16', 7.2, null, null, 1],
+    ['AUN_presentazione_9x16.mp4', 'Video presentazione', 'MP4 · 9:16', 47.4, 'Video', null, 1],
+    ['AUN_teaser_story_9x16_audio.mp4', 'Teaser storia', 'MP4 · 9:16 con audio', 3.3, 'Video', null, 1] ] },
+];
+const ic = { dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>' };
+document.getElementById('nav').innerHTML = S.map(s => `<a href="#${s.id}">${s.t}</a>`).join('');
+document.getElementById('main').innerHTML = S.map(s => `<section id="${s.id}"><h2>${s.t}<small>${s.k}</small></h2><p class="desc">${s.d}</p><div class="grid">` +
+  s.g.map(([f, n, info, mb, tag, thumb, tall]) => {
+    const th = 'anteprime/' + (thumb || f.replace(/\.[^.]+$/, '')) + '.jpg', url = 'file/' + f;
+    return `<div class="c"><div class="th${tall ? ' tall' : ''}" style="background-image:url('${th}')">${tag ? `<span class="tag${tag === 'Consigliato' ? ' top' : ''}">${tag}</span>` : ''}</div>
+      <div class="bd"><b>${n}</b><span>${info} · ${MB(mb)}</span><div class="bt"><a class="dl" href="${url}" download>${ic.dl}Scarica</a><a class="pv" href="${url}" target="_blank" rel="noopener" aria-label="Apri">${ic.eye}</a></div></div></div>`;
+  }).join('') + '</div>' + (s.obs ? `<div class="obs"><b>Come mettere il banner in OBS o Streamlabs</b><ol>
+    <li>Scarica <strong>Banner live · Awakening</strong> (WebM 1920×1080).</li>
+    <li>Aggiungi una fonte <strong>Multimediale</strong> e scegli il file.</li>
+    <li>Spunta <strong>Ripeti</strong> e lascialo a tutto schermo: lo sfondo è già trasparente.</li></ol></div>` : '') + '</section>').join('');
+</script>
+</body>
+</html>
