@@ -56,8 +56,8 @@ ul.no li:before{background:#ff4d6d}
 <h1>Guida<br><em>reclutamento</em></h1><div class="barra"></div>
 <p class="lead">Porta nuove persone nella tribe dai gruppi Facebook di Warzone e Call of Duty. Scegli chi sei e segui i passaggi.</p>
 <div class="scegli">
- <button class="chi" data-id="hohoemi" aria-pressed="false"><img src="../entra/hohoemi/av.jpg" alt=""><b>Hohoemi</b><small>Tocca qui</small></button>
- <button class="chi" data-id="onlyylaura" aria-pressed="false"><img src="../entra/onlyylaura/av.jpg" alt=""><b>Laura</b><small>Tocca qui</small></button>
+ <button class="chi" data-id="hohoemi" aria-pressed="false"><img src="av_hohoemi.jpg" alt=""><b>Hohoemi</b><small>Tocca qui</small></button>
+ <button class="chi" data-id="onlyylaura" aria-pressed="false"><img src="av_onlyylaura.jpg" alt=""><b>Laura</b><small>Tocca qui</small></button>
 </div>
 <p class="hint" id="hint">Scegli il tuo nome per vedere la tua guida.</p>
 
@@ -80,9 +80,9 @@ ul.no li:before{background:#ff4d6d}
  <section class="sez"><h2><span>4</span>Rispondi in privato</h2><p>A chi ti scrive rispondi sempre con questo messaggio, così tutti ricevono le stesse istruzioni.</p>
   <div class="box"><div class="testo" id="msg"></div><div class="azioni"><button class="btn" data-copy="msg">Copia messaggio</button></div></div></section>
 
- <section class="sez"><h2><span>5</span>Pannello su Twitch</h2><p>Mettilo nelle Informazioni del tuo canale: chi lo clicca arriva alla tua pagina di candidatura e risulta portato da te.</p>
-  <div class="box"><img class="pannello" src="../entra/pannello_candidatura_AUN.png" alt="Pannello candidatura">
-   <div class="azioni"><a class="btn" href="../entra/pannello_candidatura_AUN.png" download>⬇ Scarica pannello</a><button class="btn sec" data-copy="lnk">Copia il tuo link</button></div>
+ <section class="sez"><h2><span>5</span>Pannello su Twitch</h2><p>Mettilo nelle Informazioni del tuo canale: chi lo clicca va dritto alla candidatura e risulta portato da te.</p>
+  <div class="box"><img class="pannello" src="pannello_candidatura_AUN.png" alt="Pannello candidatura">
+   <div class="azioni"><a class="btn" href="pannello_candidatura_AUN.png" download>⬇ Scarica pannello</a><button class="btn sec" data-copy="lnk">Copia il tuo link</button></div>
    <div class="link" id="lnk"></div></div>
   <ol class="passi" style="margin-top:12px">
    <li>Da PC apri il tuo canale Twitch e vai su <b>Informazioni</b>.</li>
@@ -97,7 +97,7 @@ ul.no li:before{background:#ff4d6d}
  <section class="sez"><h2><span>✕</span>Cosa non fare</h2>
   <ul class="lista no">
    <li><b>Non promettere a nessuno che entra.</b> Si entra solo su candidatura e decidiamo noi founder: «ti facciamo sapere noi».</li>
-   <li><b>Non mandare il link della candidatura diretto.</b> Prima devono seguirti su Twitch e passare dal pannello: è così che cresci.</li>
+   <li><b>Non mandare il link della candidatura diretto.</b> Prima devono seguirti su Twitch e cliccare il pannello: è così che cresci.</li>
    <li><b>Non discutere nei commenti.</b> Se qualcuno provoca, non rispondere. Le domande si gestiscono in privato.</li>
    <li><b>Non parlare delle decisioni interne</b> (chi entra, chi no, perché). Restano tra admin e founder.</li>
   </ul></section>
@@ -136,7 +136,7 @@ const CHECK=['Ho scaricato il mio poster','Ho salvato didascalia e messaggio nel
 function scegli(id){const d=DATA[id];if(!d)return;
  document.querySelectorAll('.chi').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
  $('poster').src=d.poster;$('dlPoster').href=d.poster;$('did').textContent=did(d.nome);$('msg').textContent=msg(d.tw);
- $('lnk').textContent='https://auntribee-collab.github.io/entra/'+id+'/';
+ $('lnk').textContent='https://auntribee-collab.github.io/candidatura/?da='+id;
  $('check').innerHTML=CHECK.map((c,i)=>`<label><input type="checkbox" data-k="${id}_${i}">${c}</label>`).join('');
  $('check').querySelectorAll('input').forEach(i=>{try{i.checked=localStorage.getItem('aunr_'+i.dataset.k)==='1'}catch(e){}i.onchange=()=>{try{localStorage.setItem('aunr_'+i.dataset.k,i.checked?'1':'0')}catch(e){}}});
  $('hint').style.display='none';const g=$('guida');g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
