@@ -1,0 +1,150 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AUN · Guida reclutamento</title><meta name="theme-color" content="#050309"><meta name="robots" content="noindex">
+<link rel="icon" href="../assets/icon192.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050309;--v:#8B3DFF;--el:#A866FF;--li:#DCC6FF;--ma:#EEEAF4;--fu:#8A829C;--card:#ffffff0b;--bd:#ffffff17}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ma);font:500 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 30% at 20% 10%,#8b3dff40,transparent 70%),radial-gradient(35% 30% at 90% 60%,#8b3dff26,transparent 70%);z-index:-1}
+main{width:min(560px,100%);margin:0 auto;padding:26px 18px 80px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.top img{height:38px}
+.pill{font:700 11px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--li);border:1px solid var(--bd);border-radius:99px;padding:8px 12px;background:var(--card)}
+h1{font:400 clamp(46px,13vw,68px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-7deg)}
+h1 em{font-style:normal;color:var(--el)}
+.barra{width:150px;height:7px;margin:16px 0 14px;background:var(--v);transform:skewX(-30deg);box-shadow:0 0 22px var(--v)}
+.lead{color:#cfc6de}
+.scegli{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 6px}
+.chi{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px 16px;border-radius:20px;background:var(--card);border:1px solid var(--bd);color:inherit;cursor:pointer;font:inherit;transition:.25s}
+.chi img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid #ffffff30;transition:.25s}
+.chi b{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.chi small{font:700 10px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--fu)}
+.chi[aria-pressed=true]{background:#8b3dff22;border-color:var(--el);box-shadow:0 0 0 1px var(--el),0 14px 40px #8b3dff40}
+.chi[aria-pressed=true] img{border-color:var(--el);box-shadow:0 0 24px #8b3dff99}
+.hint{text-align:center;color:var(--fu);font-size:14px;margin-top:14px}
+#guida{display:none}#guida.on{display:block;animation:in .4s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.sez{margin-top:34px}
+.sez h2{display:flex;align-items:center;gap:12px;font:400 30px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin-bottom:12px}
+.sez h2 span{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--v);font:800 15px/1 Inter;box-shadow:0 0 18px #8b3dff88}
+.sez>p{color:#cfc6de;margin-bottom:12px}
+.box{border-radius:18px;background:var(--card);border:1px solid var(--bd);padding:16px}
+.testo{white-space:pre-line;font-size:15px;color:#e9e3f3}
+.azioni{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 14px;border-radius:14px;font:800 14px/1 Inter;text-decoration:none;border:0;cursor:pointer;color:#fff;background:var(--v);box-shadow:0 10px 26px #8b3dff55;transition:.2s}
+.btn.sec{background:#ffffff12;box-shadow:none;color:var(--li)}
+.btn.ok{background:#2a7d4f;box-shadow:none}
+.btn svg{width:17px;height:17px}
+.poster{border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #000a}
+.pannello{display:block;width:100%;max-width:420px;margin:0 auto;filter:drop-shadow(0 10px 30px #0009)}
+ol.passi,ul.lista{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+ol.passi{counter-reset:p}
+ol.passi li,ul.lista li{position:relative;padding:12px 14px 12px 46px;border-radius:14px;background:var(--card);border:1px solid var(--bd);font-size:15px}
+ol.passi li:before{counter-increment:p;content:counter(p);position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 Inter;background:#ffffff14;color:var(--li)}
+ul.lista li:before{content:"";position:absolute;left:18px;top:20px;width:12px;height:5px;background:var(--v);transform:skewX(-30deg)}
+ul.no li:before{background:#ff4d6d}
+.link{font:600 13px/1.4 ui-monospace,Menlo,monospace;color:var(--li);word-break:break-all;margin-top:8px}
+.check label{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:8px;cursor:pointer;font-size:15px}
+.check input{width:20px;height:20px;accent-color:#8B3DFF}
+.fine{margin-top:36px;text-align:center;color:var(--fu);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#1b1426;border:1px solid var(--el);padding:12px 18px;border-radius:14px;font-weight:700;transition:.3s;z-index:9}
+.toast.on{transform:translate(-50%,0)}
+</style></head><body>
+<main>
+<div class="top"><img src="../assets/logo.png" alt="AUN"><span class="pill">Solo staff</span></div>
+<h1>Guida<br><em>reclutamento</em></h1><div class="barra"></div>
+<p class="lead">Porta nuove persone nella tribe dai gruppi Facebook di Warzone e Call of Duty. Scegli chi sei e segui i passaggi.</p>
+<div class="scegli">
+ <button class="chi" data-id="hohoemi" aria-pressed="false"><img src="../entra/hohoemi/av.jpg" alt=""><b>Hohoemi</b><small>Tocca qui</small></button>
+ <button class="chi" data-id="onlyylaura" aria-pressed="false"><img src="../entra/onlyylaura/av.jpg" alt=""><b>Laura</b><small>Tocca qui</small></button>
+</div>
+<p class="hint" id="hint">Scegli il tuo nome per vedere la tua guida.</p>
+
+<div id="guida">
+ <section class="sez"><h2><span>1</span>Il tuo poster</h2><p>Scaricalo e usalo per i post nei gruppi.</p>
+  <img class="poster" id="poster" alt="Poster candidati">
+  <div class="azioni"><a class="btn" id="dlPoster" download>⬇ Scarica il poster</a></div></section>
+
+ <section class="sez"><h2><span>2</span>La didascalia</h2><p>Copiala e incollala sotto il poster.</p>
+  <div class="box"><div class="testo" id="did"></div><div class="azioni"><button class="btn" data-copy="did">Copia didascalia</button></div></div></section>
+
+ <section class="sez"><h2><span>3</span>Pubblica nei gruppi</h2>
+  <ol class="passi">
+   <li>Su Facebook cerca gruppi come «Warzone Italia», «Call of Duty Italia», «Warzone ITA» e iscriviti.</li>
+   <li>Prima di postare leggi le regole del gruppo: in alcuni la pubblicità è vietata o va messa solo in certi giorni.</li>
+   <li>Pubblica poster e didascalia. <b>Niente link nel post</b>: tanti gruppi li bloccano. Il link si dà solo in privato.</li>
+   <li>Pochi gruppi al giorno e mai lo stesso post più volte nello stesso gruppo, sennò rischi il ban. Meglio la sera, dalle 19 alle 22.</li>
+  </ol></section>
+
+ <section class="sez"><h2><span>4</span>Rispondi in privato</h2><p>A chi ti scrive rispondi sempre con questo messaggio, così tutti ricevono le stesse istruzioni.</p>
+  <div class="box"><div class="testo" id="msg"></div><div class="azioni"><button class="btn" data-copy="msg">Copia messaggio</button></div></div></section>
+
+ <section class="sez"><h2><span>5</span>Pannello su Twitch</h2><p>Mettilo nelle Informazioni del tuo canale: chi lo clicca arriva alla tua pagina di candidatura e risulta portato da te.</p>
+  <div class="box"><img class="pannello" src="../entra/pannello_candidatura_AUN.png" alt="Pannello candidatura">
+   <div class="azioni"><a class="btn" href="../entra/pannello_candidatura_AUN.png" download>⬇ Scarica pannello</a><button class="btn sec" data-copy="lnk">Copia il tuo link</button></div>
+   <div class="link" id="lnk"></div></div>
+  <ol class="passi" style="margin-top:12px">
+   <li>Da PC apri il tuo canale Twitch e vai su <b>Informazioni</b>.</li>
+   <li>Attiva <b>Modifica pannelli</b> e premi <b>+</b> per aggiungerne uno.</li>
+   <li>Titolo: <b>CANDIDATURA</b>. Immagine: il pannello scaricato (lascialo in PNG). Link: il tuo link qui sopra.</li>
+   <li>Premi <b>Invia</b> e trascina il pannello al primo posto.</li>
+  </ol></section>
+
+ <section class="sez"><h2><span>!</span>Il regolamento</h2><p>Per candidarsi servono tutte e due le cose. Se ne manca una, la candidatura non vale.</p>
+  <ul class="lista"><li>Seguire lo streamer su Twitch, cioè te.</li><li>Compilare la candidatura dal pannello sul tuo canale.</li></ul></section>
+
+ <section class="sez"><h2><span>✕</span>Cosa non fare</h2>
+  <ul class="lista no">
+   <li><b>Non promettere a nessuno che entra.</b> Si entra solo su candidatura e decidiamo noi founder: «ti facciamo sapere noi».</li>
+   <li><b>Non mandare il link della candidatura diretto.</b> Prima devono seguirti su Twitch e passare dal pannello: è così che cresci.</li>
+   <li><b>Non discutere nei commenti.</b> Se qualcuno provoca, non rispondere. Le domande si gestiscono in privato.</li>
+   <li><b>Non parlare delle decisioni interne</b> (chi entra, chi no, perché). Restano tra admin e founder.</li>
+  </ul></section>
+
+ <section class="sez"><h2><span>✓</span>Checklist</h2>
+  <div class="check" id="check"></div></section>
+ <p class="fine">Per qualsiasi dubbio scrivi a Roos 💜</p>
+</div>
+</main>
+<div class="toast" id="toast">Copiato ✓</div>
+<script>
+const DATA={
+ hohoemi:{nome:'HOHOEMI',tw:'https://twitch.tv/hohoemi__',poster:'../social/AUN_candidati_shh.jpg'},
+ onlyylaura:{nome:'ONLYYLAURA',tw:'https://twitch.tv/onlyylaura7',poster:'../social/AUN_candidati_shh_ONLYYLAURA.jpg'}};
+const $=id=>document.getElementById(id);
+const did=n=>`Stiamo cercando player per la AUN Tribe 👁️
+Non è un clan qualsiasi: si entra solo su candidatura, e i posti sono pochi.
+
+Giochi a Warzone e vuoi far parte di una tribe vera, con live, eventi e gente che gioca sul serio (e si diverte)?
+
+📩 Scrivi in privato a ${n} e ti mando io il link per candidarti.
+
+Non tutti entrano. Vediamo se sei dei nostri.. 🤫
+
+#Warzone #CallOfDuty #AUNTribe`;
+const msg=tw=>`Ehi, grazie per averci scritto! 💜
+Entrare nella AUN Tribe non è automatico: si entra solo su candidatura, poi decidiamo noi.
+
+Ecco i passaggi:
+1. Seguimi su Twitch 👉 ${tw}
+2. Sul mio canale Twitch, scorri sotto la live fino ai pannelli e clicca su CANDIDATURA
+3. Compila la candidatura
+
+Il regolamento è semplice: segui lo streamer e candidati. Le candidature senza il follow non vengono considerate.
+Ti facciamo sapere noi 👁️ In bocca al lupo!`;
+const CHECK=['Ho scaricato il mio poster','Ho salvato didascalia e messaggio nelle note','Ho messo il pannello CANDIDATURA su Twitch','Mi sono iscritta ai gruppi Facebook di Warzone/CoD','Leggo le regole di ogni gruppo prima di postare','Rispondo in privato sempre con il messaggio pronto'];
+function scegli(id){const d=DATA[id];if(!d)return;
+ document.querySelectorAll('.chi').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('poster').src=d.poster;$('dlPoster').href=d.poster;$('did').textContent=did(d.nome);$('msg').textContent=msg(d.tw);
+ $('lnk').textContent='https://auntribee-collab.github.io/entra/'+id+'/';
+ $('check').innerHTML=CHECK.map((c,i)=>`<label><input type="checkbox" data-k="${id}_${i}">${c}</label>`).join('');
+ $('check').querySelectorAll('input').forEach(i=>{try{i.checked=localStorage.getItem('aunr_'+i.dataset.k)==='1'}catch(e){}i.onchange=()=>{try{localStorage.setItem('aunr_'+i.dataset.k,i.checked?'1':'0')}catch(e){}}});
+ $('hint').style.display='none';const g=$('guida');g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
+ history.replaceState(null,'','#'+id);}
+document.querySelectorAll('.chi').forEach(b=>b.onclick=()=>{scegli(b.dataset.id);setTimeout(()=>$('guida').scrollIntoView({behavior:'smooth'}),80)});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=$(b.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+ const o=b.textContent;b.textContent='Copiato ✓';b.classList.add('ok');$('toast').classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');$('toast').classList.remove('on')},1600)});
+const h=location.hash.slice(1);if(DATA[h])scegli(h);
+</script></body></html>
