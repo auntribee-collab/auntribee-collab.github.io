@@ -35,19 +35,19 @@ h1 em{font-style:normal;color:var(--el)}
 <main>
 <div class="top"><img src="../../assets/logo.png" alt="AUN"><span class="pill">Solo su candidatura</span></div>
 <div class="poster"><img src="../../social/AUN_candidati_shh.jpg" alt="Shhh, candidati"></div>
-<div class="who"><img src="av.jpg" alt=""><div><small>Ti ha invitato</small><b>HOHOEMI</b></div></div>
+<div class="who"><img src="av.jpg" alt=""><div><small>AUN Tribe</small><b>HOHOEMI</b></div></div>
 <h1>Vuoi entrare<br>nella <em>tribe?</em></h1>
-<p class="sub">Si entra solo su candidatura e i posti sono pochi. Due passaggi, poi decidiamo noi.</p>
-<div class="step" id="s1"><div class="n">1</div><div style="flex:1"><h2>Segui HOHOEMI su Twitch</h2><p>È la prima regola: senza il follow la candidatura non vale.</p>
-<a class="btn tw" id="tw" href="https://twitch.tv/hohoemi__" target="_blank" rel="noopener">Apri Twitch e segui</a>
-<button class="btn ghost" id="ok">Fatto, l'ho seguito ✓</button></div></div>
+<p class="sub">Sto cercando player per la tribe. Si entra solo su candidatura: fai questi due passaggi e poi ti faccio sapere io.</p>
+<div class="step" id="s1"><div class="n">1</div><div style="flex:1"><h2>Seguimi su Twitch</h2><p>È la prima regola: se non mi segui, la candidatura non vale.</p>
+<a class="btn tw" id="tw" href="https://twitch.tv/hohoemi__" target="_blank" rel="noopener">Apri Twitch e seguimi</a>
+<button class="btn ghost" id="ok">Fatto, ti seguo ✓</button></div></div>
 <div class="step lock" id="s2"><div class="n">2</div><div style="flex:1"><h2>Candidati</h2><p>Compila la candidatura: bastano un paio di minuti.</p>
 <a class="btn" id="go" aria-disabled="true" href="../../candidatura/?da=hohoemi">Inizia la candidatura</a></div></div>
-<p class="rule">Regolamento: <b>segui lo streamer e candidati</b>. Ti facciamo sapere noi.</p>
+<p class="rule">La regola è semplice: <b>seguimi e candidati</b>. Poi ti faccio sapere io.</p>
 </main>
 <script>
 const K='aun_follow_hohoemi',s1=document.getElementById('s1'),s2=document.getElementById('s2'),go=document.getElementById('go');
-function ok(){s1.classList.add('done');s2.classList.remove('lock');go.removeAttribute('aria-disabled');document.getElementById('ok').textContent='Seguito ✓';try{localStorage.setItem(K,'1')}catch(e){}}
+function ok(){s1.classList.add('done');s2.classList.remove('lock');go.removeAttribute('aria-disabled');document.getElementById('ok').textContent='Ti seguo ✓';try{localStorage.setItem(K,'1')}catch(e){}}
 document.getElementById('ok').onclick=ok;
 try{if(localStorage.getItem(K))ok()}catch(e){}
 </script></body></html>
