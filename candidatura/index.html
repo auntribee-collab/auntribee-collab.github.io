@@ -342,7 +342,7 @@ async function invia() {
   err.classList.remove('on'); go.disabled = true; $('go-t').innerHTML = '<span class="ld"></span>';
   const names = ['Indirizzo email', 'Come ti chiamano?', 'Il tuo nome su Discord', 'Il tuo nome su Instagram', 'Hai almeno 16 anni?', 'Chi sei?', 'Su cosa giochi?',
     ...(isStreamer() ? ['Come ti chiami su Twitch?', 'Quanto spesso vai in live?'] : []), 'Raccontaci chi sei in poche righe', 'Come ci hai conosciuto?', '✅ Accetto la REGOLA SACRA e tutto il regolamento'];
-  const data = {}; names.forEach(n => data[n] = val(n));
+  const data = {}; names.forEach(n => data[n] = val(n)); const da=(new URLSearchParams(location.search).get('da')||'').replace(/[^a-z0-9_]/gi,'').slice(0,20); if(da) data['Come ci hai conosciuto?']=(data['Come ci hai conosciuto?']||'')+' (invito '+da.toUpperCase()+')';
   try {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 30000);
     const r = await fetch(API, { method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'apply', data, hp: form.elements.sito.value, t: Date.now() - t0 }) }); clearTimeout(tm);
