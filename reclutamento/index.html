@@ -104,8 +104,7 @@ ul.no li:before{background:#ff4d6d}
 
  <section class="sez"><h2><span>✓</span>Checklist</h2>
   <div class="check" id="check"></div></section>
- <p class="fine">Per qualsiasi dubbio scrivi a Roos 💜</p>
-</div>
+ </div>
 </main>
 <div class="toast" id="toast">Copiato ✓</div>
 <script>
@@ -113,26 +112,26 @@ const DATA={
  hohoemi:{nome:'HOHOEMI',tw:'https://twitch.tv/hohoemi__',poster:'../social/AUN_candidati_shh.jpg'},
  onlyylaura:{nome:'ONLYYLAURA',tw:'https://twitch.tv/onlyylaura7',poster:'../social/AUN_candidati_shh_ONLYYLAURA.jpg'}};
 const $=id=>document.getElementById(id);
-const did=n=>`Stiamo cercando player per la AUN Tribe 👁️
+const did=n=>`Sto cercando player per la AUN Tribe 👁️
 Non è un clan qualsiasi: si entra solo su candidatura, e i posti sono pochi.
 
 Giochi a Warzone e vuoi far parte di una tribe vera, con live, eventi e gente che gioca sul serio (e si diverte)?
 
-📩 Scrivi in privato a ${n} e ti mando io il link per candidarti.
+📩 Scrivimi in privato e ti mando io il link per candidarti.
 
-Non tutti entrano. Vediamo se sei dei nostri.. 🤫
+Non entrano tutti. Vediamo se sei dei nostri.. 🤫
 
 #Warzone #CallOfDuty #AUNTribe`;
-const msg=tw=>`Ehi, grazie per averci scritto! 💜
-Entrare nella AUN Tribe non è automatico: si entra solo su candidatura, poi decidiamo noi.
+const msg=tw=>`Ehi, grazie per avermi scritto! 💜
+Entrare nella AUN Tribe non è automatico: si entra solo su candidatura e poi valutiamo noi.
 
-Ecco i passaggi:
+Ecco cosa devi fare:
 1. Seguimi su Twitch 👉 ${tw}
 2. Sul mio canale Twitch, scorri sotto la live fino ai pannelli e clicca su CANDIDATURA
 3. Compila la candidatura
 
-Il regolamento è semplice: segui lo streamer e candidati. Le candidature senza il follow non vengono considerate.
-Ti facciamo sapere noi 👁️ In bocca al lupo!`;
+La regola è semplice: seguimi e candidati. Se non mi segui, la candidatura non vale.
+Poi ti faccio sapere io 👁️ In bocca al lupo!`;
 const CHECK=['Ho scaricato il mio poster','Ho salvato didascalia e messaggio nelle note','Ho messo il pannello CANDIDATURA su Twitch','Mi sono iscritta ai gruppi Facebook di Warzone/CoD','Leggo le regole di ogni gruppo prima di postare','Rispondo in privato sempre con il messaggio pronto'];
 function scegli(id){const d=DATA[id];if(!d)return;
  document.querySelectorAll('.chi').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
