@@ -1,0 +1,53 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Entra nella AUN · invito di ONLYYLAURA</title><meta name="theme-color" content="#050309">
+<meta property="og:title" content="ONLYYLAURA ti invita nella AUN Tribe"><meta property="og:image" content="https://auntribee-collab.github.io/social/AUN_candidati_shh_ONLYYLAURA.jpg">
+<link rel="icon" href="../../assets/icon192.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050309;--v:#8B3DFF;--el:#A866FF;--li:#DCC6FF;--ma:#EEEAF4;--fu:#8A829C}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--ma);font:500 16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;display:flex;justify-content:center;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:url(../../social/AUN_candidati_shh_ONLYYLAURA.jpg) center 20%/cover;filter:blur(26px) brightness(.35) saturate(1.3);transform:scale(1.15);z-index:-1}
+main{width:min(460px,100%);padding:28px 20px 40px;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top img{height:34px}.pill{font:700 11px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--li);border:1px solid #ffffff22;border-radius:99px;padding:8px 12px;background:#ffffff0a}
+.poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 80px #000c,0 0 0 1px #ffffff14}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.who{display:flex;align-items:center;gap:14px}
+.who img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid var(--el);box-shadow:0 0 22px #8b3dff88}
+.who small{display:block;font:700 11px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--fu);margin-bottom:6px}
+.who b{font:400 30px/1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+h1{font:400 clamp(40px,11vw,54px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;transform:skewX(-6deg)}
+h1 em{font-style:normal;color:var(--el)}
+.sub{color:#cfc6de;font-size:15px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:#ffffff0b;border:1px solid #ffffff16;transition:.3s}
+.step .n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 Inter;background:#ffffff14;color:var(--li)}
+.step.done .n{background:var(--v);color:#fff;box-shadow:0 0 20px var(--v)}
+.step.lock{opacity:.4}
+.step h2{font:800 16px/1.3 Inter;margin-bottom:4px}.step p{font-size:14px;color:#b9b0c9}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:14px;border-radius:14px;font:800 15px/1 Inter;text-decoration:none;border:0;cursor:pointer;color:#fff;background:var(--v);box-shadow:0 10px 30px #8b3dff66}
+.btn.tw{background:#9146FF}.btn.ghost{background:#ffffff12;box-shadow:none;color:var(--li)}
+.btn[aria-disabled=true]{pointer-events:none;background:#ffffff12;box-shadow:none;color:var(--fu)}
+.rule{font-size:13px;color:var(--fu);text-align:center}
+.rule b{color:var(--li)}
+</style></head><body><div class="bg"></div>
+<main>
+<div class="top"><img src="../../assets/logo.png" alt="AUN"><span class="pill">Solo su candidatura</span></div>
+<div class="poster"><img src="../../social/AUN_candidati_shh_ONLYYLAURA.jpg" alt="Shhh, candidati"></div>
+<div class="who"><img src="av.jpg" alt=""><div><small>Ti ha invitato</small><b>ONLYYLAURA</b></div></div>
+<h1>Vuoi entrare<br>nella <em>tribe?</em></h1>
+<p class="sub">Si entra solo su candidatura e i posti sono pochi. Due passaggi, poi decidiamo noi.</p>
+<div class="step" id="s1"><div class="n">1</div><div style="flex:1"><h2>Segui ONLYYLAURA su Twitch</h2><p>È la prima regola: senza il follow la candidatura non vale.</p>
+<a class="btn tw" id="tw" href="https://twitch.tv/onlyylaura7" target="_blank" rel="noopener">Apri Twitch e segui</a>
+<button class="btn ghost" id="ok">Fatto, l'ho seguito ✓</button></div></div>
+<div class="step lock" id="s2"><div class="n">2</div><div style="flex:1"><h2>Candidati</h2><p>Compila la candidatura: bastano un paio di minuti.</p>
+<a class="btn" id="go" aria-disabled="true" href="../../candidatura/?da=onlyylaura">Inizia la candidatura</a></div></div>
+<p class="rule">Regolamento: <b>segui lo streamer e candidati</b>. Ti facciamo sapere noi.</p>
+</main>
+<script>
+const K='aun_follow_onlyylaura',s1=document.getElementById('s1'),s2=document.getElementById('s2'),go=document.getElementById('go');
+function ok(){s1.classList.add('done');s2.classList.remove('lock');go.removeAttribute('aria-disabled');document.getElementById('ok').textContent='Seguito ✓';try{localStorage.setItem(K,'1')}catch(e){}}
+document.getElementById('ok').onclick=ok;
+try{if(localStorage.getItem(K))ok()}catch(e){}
+</script></body></html>
