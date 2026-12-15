@@ -6,7 +6,7 @@
 :root{--ink:#050309;--v:#8B3DFF;--el:#A866FF;--li:#DCC6FF;--ma:#EEEAF4;--fu:#8A829C;--card:#ffffff0b;--bd:#ffffff17}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ink);color:var(--ma);font:500 16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100svh;overflow-x:hidden}
+body{min-height:100svh;overflow-x:hidden}img{display:block;max-width:100%}
 body:before{content:"";position:fixed;inset:-20%;background:radial-gradient(40% 30% at 20% 10%,#8b3dff40,transparent 70%),radial-gradient(35% 30% at 90% 60%,#8b3dff26,transparent 70%);z-index:-1}
 main{width:min(560px,100%);margin:0 auto;padding:26px 18px 80px}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.top img{height:38px}
@@ -36,7 +36,7 @@ h1 em{font-style:normal;color:var(--el)}
 .btn.sec{background:#ffffff12;box-shadow:none;color:var(--li)}
 .btn.ok{background:#2a7d4f;box-shadow:none}
 .btn svg{width:17px;height:17px}
-.poster{border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #000a}
+.poster{width:100%;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #000a}
 .pannello{display:block;width:100%;max-width:420px;margin:0 auto;filter:drop-shadow(0 10px 30px #0009)}
 ol.passi,ul.lista{padding-left:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 ol.passi{counter-reset:p}
